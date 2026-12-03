@@ -296,7 +296,7 @@ valkey:
       image:
         registry: docker.io
         repository: haproxy
-        tag: "3.4.9-alpine"
+        tag: "3.5.0-alpine"
 
   auth:
     enabled: true

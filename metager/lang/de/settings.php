@@ -113,6 +113,9 @@ return [
     'tiles_startpage' => [
         'label' => "Zeige Kacheln auf der Startseite",
     ],
+    'zitate' => [
+        'label' => 'Zufällige Zitate auf der Ergebnisseite anzeigen',
+    ],
     'tips' => [
         'label' => 'Zufällige Tipps auf der Ergebnisseite anzeigen',
     ],

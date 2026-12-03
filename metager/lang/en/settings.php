@@ -59,6 +59,9 @@ return [
         'off' => "Disabled",
         'on' => "Enabled",
     ],
+    'zitate' => [
+        'label' => 'Show random quotes on the result page',
+    ],
     'tips' => [
         'label' => 'Show random Tips on the resultpage'
     ],

@@ -59,6 +59,9 @@ return [
         'off' => "Desactivat",
         'on' => "Activat",
     ],
+    'zitate' => [
+        'label' => 'Mostra cites aleatòries a la pàgina de resultats',
+    ],
     'tips' => [
         'label' => 'Mostra consells aleatoris a la pàgina de resultats'
     ],

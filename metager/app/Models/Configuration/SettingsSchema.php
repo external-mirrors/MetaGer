@@ -121,11 +121,8 @@ class SettingsSchema
             $settings[] = [
                 "key" => "zitate",
                 "type" => "enum",
-                "label" => "Zitate",
-                "values" => [
-                    ["value" => "on", "label" => "settings.zitate.on", "translate" => true],
-                    ["value" => "off", "label" => "settings.zitate.off", "translate" => true],
-                ],
+                "label" => "settings.zitate.label",
+                "values" => self::onOffValues(),
                 "default" => "on",
                 "clients" => ["web", "headless"],
             ];

@@ -116,7 +116,19 @@ class SettingsChangedMarkersTest extends TestCase
 
         $this->get('/de-DE/meta/meta.ger3?eingabe=kaffee&focus=web')
             ->assertOk()
-            ->assertSee('<span class="settings-count">4</span>', false);
+            ->assertSee('<span class="settings-count" title="4 eigene Einstellungen">4</span>', false);
+    }
+
+    #[Test]
+    public function the_result_page_names_a_single_setting_in_the_singular(): void
+    {
+        $this->actingAsSearchUser();
+        $this->fakeEngineResponses(['brave' => $this->engineFixture('brave-web.json')]);
+        $this->withUnencryptedCookie('tips', 'off');
+
+        $this->get('/de-DE/meta/meta.ger3?eingabe=kaffee&focus=web')
+            ->assertOk()
+            ->assertSee('<span class="settings-count" title="1 eigene Einstellung">1</span>', false);
     }
 
     #[Test]

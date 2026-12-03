@@ -120,6 +120,7 @@ return [
     'changed' => [
         'marker' => 'Von Ihnen geändert',
         'legend' => 'Von Ihnen geänderte Einstellungen sind mit einem Punkt markiert.',
+        'count' => '{1} :count eigene Einstellung|[2,*] :count eigene Einstellungen',
     ],
     'tips' => [
         'label' => 'Zufällige Tipps auf der Ergebnisseite anzeigen',

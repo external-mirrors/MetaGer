@@ -1226,16 +1226,17 @@ a {
       }
     }
 
-    // How many settings differ from the defaults.
+    // How many settings the visitor set. It shows on every search, so it
+    // stays quiet; the settings page marks the same settings in the accent.
     .settings-count {
       min-width: 18px;
       padding: 0 5px;
+      border: 1px solid @border-color;
       border-radius: 999px;
-      background-color: @accent-fill-color;
-      color: @on-accent-color;
+      color: @muted-text-color;
       font-size: 11px;
       font-weight: 600;
-      line-height: 18px;
+      line-height: 16px;
       text-align: center;
     }
 

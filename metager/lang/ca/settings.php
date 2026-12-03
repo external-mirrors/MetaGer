@@ -65,6 +65,7 @@ return [
     'changed' => [
         'marker' => 'Canviat per vós',
         'legend' => 'La configuració que heu canviat està marcada amb un punt.',
+        'count' => '{1} :count configuració pròpia|[2,*] :count configuracions pròpies',
     ],
     'tips' => [
         'label' => 'Mostra consells aleatoris a la pàgina de resultats'

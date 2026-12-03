@@ -65,6 +65,7 @@ return [
     'changed' => [
         'marker' => 'Changed by you',
         'legend' => 'Settings you changed are marked with a dot.',
+        'count' => '{1} :count setting of your own|[2,*] :count settings of your own',
     ],
     'tips' => [
         'label' => 'Show random Tips on the resultpage'

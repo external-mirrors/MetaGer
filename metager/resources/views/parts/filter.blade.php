@@ -4,7 +4,7 @@
 			<a id="settings-link" href="{{ route('settings', ["focus" => $metager->getFokus(), "url" => $metager->generateSearchLink($metager->getFokus())]) }}" @if(!empty($metager) && $metager->isFramed())target="_top" @endif>
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
 				@lang('metaGer.settings.name')&hellip;
-				@if($metager->getSavedSettingCount() > 0)<span class="settings-count">{{ $metager->getSavedSettingCount() }}</span>@endif
+				@if($metager->getSavedSettingCount() > 0)<span class="settings-count" title="{{ trans_choice('settings.changed.count', $metager->getSavedSettingCount()) }}">{{ $metager->getSavedSettingCount() }}</span>@endif
 			</a>
 		</div>
 		<div id="filter-toggle">

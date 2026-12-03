@@ -117,6 +117,10 @@ return [
     'zitate' => [
         'label' => 'Zufällige Zitate auf der Ergebnisseite anzeigen',
     ],
+    'changed' => [
+        'marker' => 'Von Ihnen geändert',
+        'legend' => 'Von Ihnen geänderte Einstellungen sind mit einem Punkt markiert.',
+    ],
     'tips' => [
         'label' => 'Zufällige Tipps auf der Ergebnisseite anzeigen',
     ],

@@ -8,6 +8,9 @@
             <a class="backlink" href="{{ $url }}"><span class="arrow" aria-hidden="true">&larr;</span> @lang('settings.back')</a>
             <h1 class="page-title">@lang('settings.header.1')</h1>
             <p class="lede">@lang('settings.text.1', ['fokusName' => $foki[$fokus]['name']])</p>
+            @if ($settingActive)
+                <p class="help changed-legend"><span class="tab-dot changed-dot" aria-hidden="true"></span> @lang('settings.changed.legend')</p>
+            @endif
         </div>
 
         {{-- ============ PRIMARY: the focus being configured ============ --}}
@@ -49,7 +52,7 @@
                     </div>
 
                     <div class="row">
-                        <div class="row-text"><label class="field-label" for="suggestion_provider">@lang('settings.suggestions.provider.label')</label></div>
+                        <div class="row-text"><label class="field-label" for="suggestion_provider">@lang('settings.suggestions.provider.label')@if (in_array('suggestion_provider', $changedGlobals))@include('settings.partials.changed', ['item' => 'suggestion_provider'])@endif</label></div>
                         <div class="row-control">
                             <select name="suggestion_provider" id="suggestion_provider">
                                 @foreach ($globalSettings['suggestion_provider']['values'] as $option)
@@ -65,7 +68,7 @@
                     @if(!in_array(app(App\SearchSettings::class)->suggestion_provider, [null, "off"]))
                         <div class="row">
                             <div class="row-text">
-                                <label class="field-label" for="suggestion_delay">@lang('settings.suggestions.delay.label')</label>
+                                <label class="field-label" for="suggestion_delay">@lang('settings.suggestions.delay.label')@if (in_array('suggestion_delay', $changedGlobals))@include('settings.partials.changed', ['item' => 'suggestion_delay'])@endif</label>
                                 <p class="help">@lang('settings.suggestions.delay.description')</p>
                             </div>
                             <div class="row-control">
@@ -81,7 +84,7 @@
                         </div>
                         <div class="row">
                             <div class="row-text">
-                                <label class="field-label" for="suggestion_addressbar">@lang('settings.suggestions.addressbar.label')</label>
+                                <label class="field-label" for="suggestion_addressbar">@lang('settings.suggestions.addressbar.label')@if (in_array('suggestion_addressbar', $changedGlobals))@include('settings.partials.changed', ['item' => 'suggestion_addressbar'])@endif</label>
                                 <p class="help">@lang('settings.suggestions.addressbar.description')</p>
                                 <p class="help">@lang('settings.suggestions.addressbar.hint')</p>
                             </div>
@@ -112,7 +115,7 @@
                         @continue(!$globalSettings->has($key))
                         <div class="row">
                             <div class="row-text">
-                                <label class="field-label" for="{{ $key }}">@lang($globalSettings[$key]['label'])</label>
+                                <label class="field-label" for="{{ $key }}">@lang($globalSettings[$key]['label'])@if (in_array($key, $changedGlobals))@include('settings.partials.changed', ['item' => $key])@endif</label>
                                 @isset($globalSettings[$key]['description'])
                                     <p class="help">@lang($globalSettings[$key]['description'])</p>
                                 @endisset

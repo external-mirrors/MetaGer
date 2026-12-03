@@ -62,6 +62,10 @@ return [
     'zitate' => [
         'label' => 'Show random quotes on the result page',
     ],
+    'changed' => [
+        'marker' => 'Changed by you',
+        'legend' => 'Settings you changed are marked with a dot.',
+    ],
     'tips' => [
         'label' => 'Show random Tips on the resultpage'
     ],

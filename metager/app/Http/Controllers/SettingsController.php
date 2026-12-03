@@ -81,6 +81,9 @@ class SettingsController extends Controller
         // per-fokus data below (loadParameterFilter()/engine settings touch
         // $settings->user_settings as a side effect of reading them).
         $settingActive = sizeof($settings->user_settings) > 0;
+        // The global settings the visitor set, read before the loop below
+        // adds every fokus' filters to user_settings.
+        $changedGlobals = array_values(array_intersect(SettingsSchema::globalSettingKeys(), array_keys($settings->user_settings)));
 
         // Build engines/filter/blacklist for every fokus, not just the
         // current one, so the settings page can manage all of them at once.
@@ -133,6 +136,7 @@ class SettingsController extends Controller
                 'filter' => $settings->parameterFilter,
                 'blacklist' => $blacklist,
                 'hasEnabledEngine' => $hasEnabledEngine,
+                'changedEngines' => array_keys($searchengines->user_settings),
                 // Drives the "this focus has custom settings" tab indicator.
                 'hasCustomSettings' => sizeof($searchengines->user_settings) > 0 || sizeof($blacklist) > 0 || $hasCustomFilter,
             ];
@@ -187,6 +191,7 @@ class SettingsController extends Controller
             ->with('foki', $foki)
             ->with('authorization', $authorization)
             ->with('settingActive', $settingActive)
+            ->with('changedGlobals', $changedGlobals)
             ->with('url', $url)
             ->with('cookieLink', $cookieLink)
             ->with('agent', $agent)

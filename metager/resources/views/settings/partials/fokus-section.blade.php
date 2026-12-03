@@ -17,7 +17,8 @@
                     <input type="hidden" name="url" value="{{ $url }}">
                     <button type="submit" class="pill pill-on"
                         title="@lang('settings.disable-engine')"
-                        aria-label="{{ $suma->configuration->infos->displayName }} @lang('settings.aria.label.1')">{{ $suma->getDisplayName(true) }}
+                        aria-label="{{ $suma->configuration->infos->displayName }} @lang('settings.aria.label.1')@if (in_array($name, $data['changedEngines'])), @lang('settings.changed.marker')@endif">{{ $suma->getDisplayName(true) }}
+                        @if (in_array($name, $data['changedEngines']))<span class="tab-dot changed-dot" data-changed="engine:{{ $name }}" aria-hidden="true"></span>@endif
                     </button>
                 </form>
             @endif
@@ -35,7 +36,8 @@
                         <input type="hidden" name="url" value="{{ $url }}">
                         <button type="submit" class="pill pill-off"
                             title="@lang('settings.enable-engine')"
-                            aria-label="{{ $suma->configuration->infos->displayName }} @lang('settings.aria.label.2')">{{ $suma->getDisplayName(true) }}
+                            aria-label="{{ $suma->configuration->infos->displayName }} @lang('settings.aria.label.2')@if (in_array($name, $data['changedEngines'])), @lang('settings.changed.marker')@endif">{{ $suma->getDisplayName(true) }}
+                            @if (in_array($name, $data['changedEngines']))<span class="tab-dot changed-dot" data-changed="engine:{{ $name }}" aria-hidden="true"></span>@endif
                         </button>
                     </form>
                 @endif
@@ -52,7 +54,7 @@
         <div class="engine-grid">
             @foreach ($data['sumas'] as $name => $suma)
                 @if ($suma->configuration->disabled && in_array(\App\Models\DisabledReason::INCOMPATIBLE_FILTER, $suma->configuration->disabledReasons))
-                    <span class="pill pill-locked" title="@lang('settings.filtered-engine')">{{ $suma->getDisplayName(true) }}</span>
+                    <span class="pill pill-locked" title="@lang('settings.filtered-engine')">{{ $suma->getDisplayName(true) }}@if (in_array($name, $data['changedEngines']))@include('settings.partials.changed', ['item' => 'engine:' . $name])@endif</span>
                 @endif
             @endforeach
         </div>
@@ -63,7 +65,7 @@
         <div class="engine-grid">
             @foreach ($data['sumas'] as $name => $suma)
                 @if ($suma->configuration->disabled && in_array(\App\Models\DisabledReason::PAYMENT_REQUIRED, $suma->configuration->disabledReasons))
-                    <span class="pill pill-locked" title="@lang('settings.payment-engine')">{{ $suma->getDisplayName(true) }}</span>
+                    <span class="pill pill-locked" title="@lang('settings.payment-engine')">{{ $suma->getDisplayName(true) }}@if (in_array($name, $data['changedEngines']))@include('settings.partials.changed', ['item' => 'engine:' . $name])@endif</span>
                 @endif
             @endforeach
         </div>
@@ -94,7 +96,7 @@
             @foreach ($data['filter'] as $name => $filterInfo)
                 @if (empty($filterInfo->hidden) || $filterInfo->hidden === false)
                     <div class="field">
-                        <label class="field-label" for="{{ $fokus }}-{{ $filterInfo->{"get-parameter"} }}">@lang($filterInfo->name)</label>
+                        <label class="field-label" for="{{ $fokus }}-{{ $filterInfo->{"get-parameter"} }}">@lang($filterInfo->name)@if (!empty($filterInfo->value))@include('settings.partials.changed', ['item' => 'filter:' . $filterInfo->{"get-parameter"}])@endif</label>
                         <select name="{{ $filterInfo->{"get-parameter"} }}"
                             id="{{ $fokus }}-{{ $filterInfo->{"get-parameter"} }}">
                             @foreach ($filterInfo->values as $key => $value)
@@ -118,7 +120,7 @@
 </div>
 
 <div class="subblock">
-    <h3 class="block-title" id="{{ $fokus }}-bl">@lang('settings.header.4')</h3>
+    <h3 class="block-title" id="{{ $fokus }}-bl">@lang('settings.header.4')@if (sizeof($data['blacklist']) > 0)@include('settings.partials.changed', ['item' => 'blacklist'])@endif</h3>
     <p class="help">@lang('settings.text.4')</p>
     <form action="{{ route('newBlacklist', ['fokus' => $fokus, 'url' => $url]) }}" method="post">
         @include('parts.carry-key')

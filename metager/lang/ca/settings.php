@@ -62,6 +62,10 @@ return [
     'zitate' => [
         'label' => 'Mostra cites aleatòries a la pàgina de resultats',
     ],
+    'changed' => [
+        'marker' => 'Canviat per vós',
+        'legend' => 'La configuració que heu canviat està marcada amb un punt.',
+    ],
     'tips' => [
         'label' => 'Mostra consells aleatoris a la pàgina de resultats'
     ],

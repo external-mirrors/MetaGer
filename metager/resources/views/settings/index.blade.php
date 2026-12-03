@@ -111,7 +111,12 @@
                     @foreach (['tips', 'tiles_startpage', 'dark_mode', 'new_tab', 'open_anonymously', 'zitate'] as $key)
                         @continue(!$globalSettings->has($key))
                         <div class="row">
-                            <div class="row-text"><label class="field-label" for="{{ $key }}">@lang($globalSettings[$key]['label'])</label></div>
+                            <div class="row-text">
+                                <label class="field-label" for="{{ $key }}">@lang($globalSettings[$key]['label'])</label>
+                                @isset($globalSettings[$key]['description'])
+                                    <p class="help">@lang($globalSettings[$key]['description'])</p>
+                                @endisset
+                            </div>
                             <div class="row-control">
                                 <select name="{{ $key }}" id="{{ $key }}">
                                     @foreach ($globalSettings[$key]['values'] as $option)

@@ -21,6 +21,7 @@ use App\Suggestions;
  *  - key: cookie name / GET-parameter name / header name / form field name (all the same)
  *  - type: "enum" (rendered as a <select>) or "token" (opaque value, e.g. the MetaGer key,
  *          not rendered by the generic settings loop)
+ *  - description: optional trans key, shown under the label on the settings page
  *  - values: ordered list of ["value" => ..., "label" => <trans key>, "translate" => bool]
  *  - default: the value considered "unset"/default
  *  - clients: which consumers this setting is relevant to ("web", "headless")
@@ -78,6 +79,7 @@ class SettingsSchema
                 "key" => "tiles_startpage",
                 "type" => "enum",
                 "label" => "settings.tiles_startpage.label",
+                "description" => "settings.tiles_startpage.description",
                 "values" => self::onOffValues(),
                 "default" => "on",
                 "clients" => ["web", "headless"],

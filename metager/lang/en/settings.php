@@ -67,6 +67,7 @@ return [
     ],
     'tiles_startpage' => [
         'label' => "Show tiles on the startpage",
+        'description' => 'Tiles are the shortcuts below the search field on the start page, for example to MetaGer Maps. They appear once you use MetaGer with a key.',
     ],
     'system' => 'System Default',
     'dark' => 'Dark',

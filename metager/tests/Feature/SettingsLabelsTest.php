@@ -56,6 +56,17 @@ class SettingsLabelsTest extends TestCase
     }
 
     #[Test]
+    public function the_tiles_setting_explains_what_tiles_are(): void
+    {
+        $this->get('/de-DE/meta/settings?focus=web')
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Zeige Kacheln auf der Startseite',
+                'Kacheln sind die Verknüpfungen unter dem Suchfeld der Startseite',
+            ]);
+    }
+
+    #[Test]
     public function every_schema_label_exists_in_the_source_language(): void
     {
         // German, because that is the locale that adds the quotes setting.
@@ -64,8 +75,10 @@ class SettingsLabelsTest extends TestCase
 
         $keys = [];
         foreach (SettingsSchema::globalSettings() as $setting) {
-            if (isset($setting['label'])) {
-                $keys[] = $setting['label'];
+            foreach (['label', 'description'] as $field) {
+                if (isset($setting[$field])) {
+                    $keys[] = $setting[$field];
+                }
             }
             foreach ($setting['values'] ?? [] as $option) {
                 if ($option['translate']) {

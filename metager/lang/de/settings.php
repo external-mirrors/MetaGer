@@ -112,6 +112,7 @@ return [
     ],
     'tiles_startpage' => [
         'label' => "Zeige Kacheln auf der Startseite",
+        'description' => 'Kacheln sind die Verknüpfungen unter dem Suchfeld der Startseite, zum Beispiel zu MetaGer Maps. Sie erscheinen, sobald Sie MetaGer mit einem Schlüssel nutzen.',
     ],
     'zitate' => [
         'label' => 'Zufällige Zitate auf der Ergebnisseite anzeigen',

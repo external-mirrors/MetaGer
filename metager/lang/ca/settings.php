@@ -67,6 +67,7 @@ return [
     ],
     'tiles_startpage' => [
         'label' => "Mostra mosaics a la pàgina d'inici",
+        'description' => "Els mosaics són les dreceres sota el camp de cerca de la pàgina d'inici, per exemple a MetaGer Maps. Apareixen quan feu servir MetaGer amb una clau.",
     ],
     'system' => 'Predeterminat del sistema',
     'dark' => 'Fosca',

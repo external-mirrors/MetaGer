@@ -26,7 +26,7 @@ return [
     'hint' => [
         'header' => 'Ripristinare tutte le impostazioni correnti',
         'loadSettings' => 'Qui si trova un link che si può impostare come pagina iniziale o come segnalibro per ripristinare le impostazioni correnti.',
-        'hint' => 'Queste impostazioni hanno effetto su tutti i foci e le sottopagine!',
+        'hint' => 'Queste impostazioni valgono per tutti i foci e le sottopagine.',
         'addon' => 'Installando la nostra estensione per il browser <a href=":link" target="_blank" rel="noopener"></a> , è possibile evitare che le impostazioni di MetaGer vengano accidentalmente ripristinate quando si cancellano i dati del browser. ',
         'no-settings' => '- Non sono ancora state impostate le impostazioni.',
         'yahoo' => '<b>Nota</b>: Purtroppo non ci è più consentito visualizzare i risultati di ricerca di Yahoo insieme a quelli di altri motori di ricerca. Pertanto, tutti gli altri motori di ricerca sono ora disattivati finché Yahoo è attivo.',
@@ -39,7 +39,7 @@ return [
     'add' => 'Aggiungi',
     'clear' => 'Cancella la lista nera',
     'copy' => 'Copia',
-    'darkmode' => 'Aspetto',
+    'darkmode' => 'Schema di colori',
     'system' => 'Sistema predefinito',
     'dark' => 'Scuro',
     'light' => 'Luce',
@@ -106,6 +106,15 @@ return [
     'limited' => 'limitato',
     'tiles_startpage' => [
         'label' => "Mostra le piastrelle nella pagina iniziale",
+        'description' => 'Le piastrelle sono i collegamenti rapidi sotto il campo di ricerca della pagina iniziale, ad esempio a MetaGer Maps. Compaiono quando usi MetaGer con una chiave.',
+    ],
+    'zitate' => [
+        'label' => 'Mostra citazioni casuali nella pagina dei risultati',
+    ],
+    'changed' => [
+        'marker' => 'Modificato da te',
+        'legend' => 'Le impostazioni che hai modificato sono contrassegnate da un punto.',
+        'count' => '{1} :count impostazione personale|[2,*] :count impostazioni personali',
     ],
     'tips' => [
         'label' => 'Mostra suggerimenti casuali nella pagina dei risultati',

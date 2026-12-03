@@ -34,7 +34,7 @@ return [
     'hint' => [
         'header' => 'Palauta kaikki nykyiset asetukset',
         'loadSettings' => 'Täältä löydät linkin, jonka voit asettaa etusivuksi tai kirjanmerkiksi, jotta voit palauttaa nykyiset asetukset.',
-        'hint' => 'Nämä asetukset vaikuttavat kaikkiin polttopisteisiin ja alasivuihin!',
+        'hint' => 'Nämä asetukset koskevat kaikkia polttopisteitä ja alasivuja.',
         'no-settings' => '- Asetuksia ei ole vielä asetettu -',
         'addon' => 'Asentamalla <a href=":link" target="_blank" rel="noopener">selainlaajennuksen</a> voit estää MetaGerin asetusten palautumisen vahingossa, kun poistat selaimen tietoja. ',
         'yahoo' => '<b>Huomautus</b>: Valitettavasti emme saa enää näyttää Yahoon hakutuloksia yhdessä muiden hakukoneiden tulosten kanssa. Siksi kaikki muut hakukoneet ovat nyt poissa käytöstä niin kauan kuin Yahoo on käytössä.',
@@ -47,7 +47,7 @@ return [
     'add' => 'Lisää',
     'clear' => 'Tyhjennä musta lista',
     'copy' => 'Kopioi',
-    'darkmode' => 'Ulkoasu',
+    'darkmode' => 'Väriteema',
     'system' => 'Järjestelmän oletusarvo',
     'dark' => 'Tumma',
     'light' => 'Valo',
@@ -106,6 +106,15 @@ return [
     'limited' => 'rajoitettu',
     'tiles_startpage' => [
         'label' => "Näytä laatat aloitussivulla",
+        'description' => 'Laatat ovat aloitussivun hakukentän alla olevia pikalinkkejä, esimerkiksi MetaGer Mapsiin. Ne näkyvät, kun käytät MetaGeria avaimella.',
+    ],
+    'zitate' => [
+        'label' => 'Näytä satunnaisia lainauksia tulossivulla',
+    ],
+    'changed' => [
+        'marker' => 'Itse muutettu',
+        'legend' => 'Itse muuttamasi asetukset on merkitty pisteellä.',
+        'count' => '{1} :count oma asetus|[2,*] :count omaa asetusta',
     ],
     'tips' => [
         'label' => 'Näytä satunnaiset vinkit tulossivulla',

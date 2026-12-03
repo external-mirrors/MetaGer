@@ -24,7 +24,7 @@ return [
     'hint' => [
         'header' => 'Restaura tota la configuració actual',
         'loadSettings' => 'Aquí trobareu un enllaç que podeu establir com a pàgina d\'inici o desar a les adreces d\'interès per restaurar la vostra configuració actual.',
-        'hint' => 'Aquesta configuració afecta tots els focus i subpàgines!',
+        'hint' => 'Aquesta configuració s\'aplica a tots els focus i subpàgines.',
         'addon' => 'Instal·lant la nostra <a href=":link" target="_blank" rel="noopener">extensió de navegador</a> podeu evitar que la configuració de MetaGer es restableixi accidentalment quan esborreu les dades del navegador. ',
         'no-settings' => '- Encara no s\'ha establert cap opció -',
         'yahoo' => '<b>Nota</b>: malauradament, ja no podem mostrar els resultats de Yahoo juntament amb els d\'altres cercadors. Per això, mentre Yahoo estigui activat, tots els altres cercadors queden desactivats.',
@@ -37,7 +37,7 @@ return [
     'add' => 'Afegeix',
     'clear' => 'Buida la llista negra',
     'copy' => 'Copia',
-    'darkmode' => 'Aparença',
+    'darkmode' => 'Esquema de colors',
     'suggestions' => [
         'heading' => 'Suggeriments de cerca',
         'provider' => [

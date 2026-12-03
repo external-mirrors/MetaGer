@@ -25,7 +25,7 @@ return [
     'hint' => [
         'header' => 'Rétablir tous les paramètres actuels',
         'loadSettings' => 'Ici vous trouverez un lien que vous pouvez définir comme page d\'accueil ou comme signet pour restaurer vos paramètres actuels.',
-        'hint' => 'Ces paramètres s\'appliquent sur l’ensemble des pages du site MetaGer !',
+        'hint' => 'Ces paramètres s\'appliquent à tous les focus et à toutes les sous-pages.',
         'addon' => 'En installant notre <a href=":link" target="_blank" rel="noopener">extension de navigateur</a> , vous pouvez éviter que les paramètres de MetaGer soient accidentellement réinitialisés lorsque vous effacez les données de votre navigateur. ',
         'no-settings' => '- Aucun réglage n\'a encore été effectué -',
         'yahoo' => '<b>Note</b>: Malheureusement, nous ne sommes plus autorisés à afficher les résultats de recherche de Yahoo avec ceux d\'autres moteurs de recherche. Par conséquent, tous les autres moteurs de recherche sont désormais désactivés tant que Yahoo est activé.',
@@ -38,7 +38,7 @@ return [
     'add' => 'Ajouter',
     'clear' => 'Effacer la liste noire',
     'copy' => 'Copier',
-    'darkmode' => 'Apparence',
+    'darkmode' => 'Jeu de couleurs',
     'system' => 'Paramètre par défaut du système',
     'dark' => 'Sombre',
     'light' => 'Clair',
@@ -106,6 +106,15 @@ return [
     'limited' => 'limité',
     'tiles_startpage' => [
         'label' => "Afficher les tuiles sur la page d'accueil",
+        'description' => 'Les tuiles sont les raccourcis sous le champ de recherche de la page d\'accueil, par exemple vers MetaGer Maps. Elles apparaissent lorsque vous utilisez MetaGer avec une clé.',
+    ],
+    'zitate' => [
+        'label' => 'Afficher des citations aléatoires sur la page de résultats',
+    ],
+    'changed' => [
+        'marker' => 'Modifié par vous',
+        'legend' => 'Les paramètres que vous avez modifiés sont marqués d\'un point.',
+        'count' => '{1} :count paramètre personnalisé|[2,*] :count paramètres personnalisés',
     ],
     'tips' => [
         'label' => 'Afficher les conseils aléatoires sur la page de résultats',

@@ -34,7 +34,7 @@ return [
     'hint' => [
         'header' => 'Restaurar todas as definições actuais',
         'loadSettings' => 'Aqui encontrará uma ligação que pode definir como página inicial ou favorito para restaurar as suas definições actuais.',
-        'hint' => 'Estas definições afectam todos os focos e subpáginas!',
+        'hint' => 'Estas definições aplicam-se a todos os focos e subpáginas.',
         'addon' => 'Ao instalar a nossa extensão do browser <a href=":link" target="_blank" rel="noopener"></a> , pode evitar que as definições do MetaGer sejam acidentalmente repostas quando elimina os dados do browser. ',
         'no-settings' => '- Ainda não foram definidas quaisquer definições -',
         'yahoo' => '<b>Nota</b>: Infelizmente, já não nos é permitido apresentar os resultados de pesquisa do Yahoo juntamente com os de outros motores de pesquisa. Por conseguinte, todos os outros motores de busca estão agora desactivados enquanto o Yahoo estiver ativado.',
@@ -45,7 +45,7 @@ return [
     'back' => 'Voltar à última página',
     'add' => 'Adicionar',
     'clear' => 'Limpar lista negra',
-    'darkmode' => 'Aparência',
+    'darkmode' => 'Esquema de cores',
     'suggestions' => [
         'off' => "Desativado",
         'on' => "Ativado",
@@ -69,6 +69,7 @@ return [
     ],
     'tiles_startpage' => [
         'label' => "Mostrar mosaicos na página inicial",
+        'description' => 'Os mosaicos são os atalhos por baixo do campo de pesquisa da página inicial, por exemplo para o MetaGer Maps. Aparecem quando utiliza o MetaGer com uma chave.',
     ],
     'system' => 'Predefinição do sistema',
     'dark' => 'Escuro',
@@ -107,6 +108,14 @@ return [
     'actions' => 'Acções',
     'save' => 'Guardar',
     'copy' => 'Cópia',
+    'zitate' => [
+        'label' => 'Mostrar citações aleatórias na página de resultados',
+    ],
+    'changed' => [
+        'marker' => 'Alterado por si',
+        'legend' => 'As definições que alterou estão marcadas com um ponto.',
+        'count' => '{1} :count definição própria|[2,*] :count definições próprias',
+    ],
     'tips' => [
         'label' => 'Mostrar sugestões aleatórias na página de resultados',
     ],

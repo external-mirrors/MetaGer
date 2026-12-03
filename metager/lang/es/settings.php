@@ -22,7 +22,7 @@ return [
     'hint' => [
         'header' => 'Configuración de las cookies',
         'loadSettings' => 'Aquí encontrarás un enlace que puedes establecer como página de inicio o marcador para llevarte tu configuración actual. El enlace crea cookies con la configuración correspondiente cuando se llama.',
-        'hint' => 'Estos ajustes afectan a todos los focos y subpáginas en general',
+        'hint' => 'Estos ajustes se aplican a todos los focos y subpáginas.',
         'addon' => 'Instalando nuestra extensión de navegador <a href=":link" target="_blank" rel="noopener"></a> , puedes evitar que la configuración de MetaGer se restablezca accidentalmente cuando borres los datos de tu navegador. ',
         'no-settings' => '- Aún no se ha establecido ninguna configuración -',
         'yahoo' => '<b>Nota</b>: Lamentablemente, ya no se nos permite mostrar los resultados de búsqueda de Yahoo junto con los de otros motores de búsqueda. Por lo tanto, todos los demás motores de búsqueda están ahora desactivados mientras Yahoo esté activado.',
@@ -35,7 +35,7 @@ return [
     'add' => 'Añadir',
     'clear' => 'Lista negra vacía',
     'copy' => 'Copiar',
-    'darkmode' => 'Apariencia',
+    'darkmode' => 'Esquema de colores',
     'system' => 'Sistema estándar',
     'dark' => 'Oscuro',
     'light' => 'Brillante',
@@ -106,6 +106,15 @@ return [
     'limited' => 'limitado',
     'tiles_startpage' => [
         'label' => "Mostrar mosaicos en la página de inicio",
+        'description' => 'Los mosaicos son los accesos directos debajo del campo de búsqueda de la página de inicio, por ejemplo a MetaGer Maps. Aparecen cuando usas MetaGer con una clave.',
+    ],
+    'zitate' => [
+        'label' => 'Mostrar citas aleatorias en la página de resultados',
+    ],
+    'changed' => [
+        'marker' => 'Cambiado por ti',
+        'legend' => 'Los ajustes que has cambiado están marcados con un punto.',
+        'count' => '{1} :count ajuste propio|[2,*] :count ajustes propios',
     ],
     'tips' => [
         'label' => 'Mostrar consejos aleatorios en la página de resultados',

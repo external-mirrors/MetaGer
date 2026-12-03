@@ -30,12 +30,12 @@ return [
     'hint' => [
         'header' => 'Gendan alle nuværende indstillinger',
         'loadSettings' => 'Her finder du et link, som du kan sætte som startside eller bogmærke for at gendanne dine nuværende indstillinger.',
-        'hint' => 'Disse indstillinger påvirker alle foci og undersider!',
+        'hint' => 'Disse indstillinger gælder for alle foci og undersider.',
         'addon' => 'Ved at installere vores <a href=":link" target="_blank" rel="noopener">browserudvidelse</a> kan du forhindre, at MetaGer-indstillingerne ved et uheld bliver nulstillet, når du sletter dine browserdata. ',
         'no-settings' => '- Der er ikke foretaget nogen indstillinger endnu.',
         'yahoo' => '<b>Bemærk</b>: Vi har desværre ikke længere lov til at vise Yahoo-søgeresultater sammen med resultater fra andre søgemaskiner. Derfor er alle andre søgemaskiner nu deaktiveret, så længe Yahoo er aktiveret.',
     ],
-    'darkmode' => 'Udseende',
+    'darkmode' => 'Farveskema',
     'system' => 'Systemets standard',
     'dark' => 'Mørk',
     'light' => 'Lys',
@@ -106,6 +106,15 @@ return [
     'limited' => 'begrænset',
     'tiles_startpage' => [
         'label' => "Vis fliser på startsiden",
+        'description' => 'Fliser er genvejene under søgefeltet på startsiden, for eksempel til MetaGer Maps. De vises, når du bruger MetaGer med en nøgle.',
+    ],
+    'zitate' => [
+        'label' => 'Vis tilfældige citater på resultatsiden',
+    ],
+    'changed' => [
+        'marker' => 'Ændret af dig',
+        'legend' => 'Indstillinger, du har ændret, er markeret med en prik.',
+        'count' => '{1} :count egen indstilling|[2,*] :count egne indstillinger',
     ],
     'tips' => [
         'label' => 'Vis tilfældige tips på resultatsiden',

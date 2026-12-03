@@ -68,7 +68,7 @@ return [
     'hint' => [
         'header' => 'Återställ alla aktuella inställningar',
         'loadSettings' => 'Här hittar du en länk som du kan ange som startsida eller bokmärke för att återställa dina nuvarande inställningar.',
-        'hint' => 'Dessa inställningar påverkar alla foci och undersidor!',
+        'hint' => 'Dessa inställningar gäller för alla foci och undersidor.',
         'no-settings' => '- Inga inställningar har gjorts ännu -',
         'addon' => 'Genom att installera vårt webbläsartillägg <a href=":link" target="_blank" rel="noopener"></a> kan du förhindra att MetaGer-inställningarna återställs av misstag när du tar bort dina webbläsardata. ',
         'yahoo' => '<b>Obs</b>: Tyvärr får vi inte längre visa sökresultat från Yahoo tillsammans med sökresultat från andra sökmotorer. Därför är alla andra sökmotorer nu avaktiverade så länge Yahoo är aktiverat.',
@@ -81,7 +81,7 @@ return [
     'add' => 'Lägg till',
     'clear' => 'Tydlig svart lista',
     'copy' => 'Kopia',
-    'darkmode' => 'Utseende',
+    'darkmode' => 'Färgschema',
     'suggestions' => [
         'off' => "Inaktiverad",
         'on' => "Aktiverad",
@@ -106,6 +106,15 @@ return [
     'limited' => 'begränsad',
     'tiles_startpage' => [
         'label' => "Visa brickor på startsidan",
+        'description' => 'Brickor är genvägarna under sökfältet på startsidan, till exempel till MetaGer Maps. De visas när du använder MetaGer med en nyckel.',
+    ],
+    'zitate' => [
+        'label' => 'Visa slumpmässiga citat på resultatsidan',
+    ],
+    'changed' => [
+        'marker' => 'Ändrad av dig',
+        'legend' => 'Inställningar som du har ändrat är markerade med en prick.',
+        'count' => '{1} :count egen inställning|[2,*] :count egna inställningar',
     ],
     'tips' => [
         'label' => 'Visa slumpmässiga tips på resultatsidan',

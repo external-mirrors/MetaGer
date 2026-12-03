@@ -22,7 +22,7 @@ return [
     'hint' => [
         'header' => 'Przywróć wszystkie bieżące ustawienia',
         'loadSettings' => 'Tutaj znajdziesz link, który możesz ustawić jako stronę główną lub zakładkę, aby przywrócić bieżące ustawienia.',
-        'hint' => 'Ustawienia te mają wpływ na wszystkie ogniska i podstrony!',
+        'hint' => 'Te ustawienia dotyczą wszystkich ognisk i podstron.',
         'addon' => 'Instalując nasze rozszerzenie przeglądarki <a href=":link" target="_blank" rel="noopener"></a> , można zapobiec przypadkowemu zresetowaniu ustawień MetaGer podczas usuwania danych przeglądarki. ',
         'no-settings' => '- Nie wprowadzono jeszcze żadnych ustawień -',
         'yahoo' => '<b>Uwaga</b>: Niestety, nie możemy już wyświetlać wyników wyszukiwania Yahoo razem z wynikami innych wyszukiwarek. Dlatego wszystkie inne wyszukiwarki są teraz wyłączone, dopóki Yahoo jest włączone.',
@@ -35,7 +35,7 @@ return [
     'add' => 'Dodaj',
     'clear' => 'Wyczyść czarną listę',
     'copy' => 'Kopia',
-    'darkmode' => 'Wygląd',
+    'darkmode' => 'Schemat kolorów',
     'system' => 'Domyślne ustawienia systemu',
     'dark' => 'Ciemny',
     'light' => 'Światło',
@@ -106,6 +106,15 @@ return [
     'limited' => 'ograniczony',
     'tiles_startpage' => [
         'label' => "Wyświetlanie kafelków na stronie startowej",
+        'description' => 'Kafelki to skróty pod polem wyszukiwania na stronie startowej, na przykład do MetaGer Maps. Pojawiają się, gdy korzystasz z MetaGer z kluczem.',
+    ],
+    'zitate' => [
+        'label' => 'Pokaż losowe cytaty na stronie wyników',
+    ],
+    'changed' => [
+        'marker' => 'Zmienione przez Ciebie',
+        'legend' => 'Ustawienia zmienione przez Ciebie są oznaczone kropką.',
+        'count' => '{1} :count własne ustawienie|[2,*] Własne ustawienia: :count',
     ],
     'tips' => [
         'label' => 'Pokaż losowe wskazówki na stronie wyników',

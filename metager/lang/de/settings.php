@@ -30,7 +30,7 @@ return [
     'clear' => 'Blacklist löschen',
     'copy' => 'Kopieren',
     'dark' => 'Dunkel',
-    'darkmode' => 'Darstellung',
+    'darkmode' => 'Farbschema',
     'suggestions' => [
         'off' => "Deaktiviert",
         'on' => "Aktiviert",
@@ -72,11 +72,11 @@ return [
     'resetAll' => 'Alle Fokusse zurücksetzen',
     'resetAllDescription' => 'Setzt sämtliche Einstellungen in allen Fokussen zurück – Suchmaschinen-Auswahl, Filter und Blacklists eingeschlossen, nicht nur diese Seite.',
     'hint' => [
-        'hint' => 'Diese Einstellungen betreffen alle Fokusse und Unterseiten übergreifend!',
+        'hint' => 'Diese Einstellungen gelten für alle Fokusse und Unterseiten.',
         'header' => 'Wiederherstellen aller aktuellen Einstellungen',
         'addon' => 'Durch die Installation unserer <a href=":link" target="_blank" rel="noopener">Browsererweiterung</a> können Sie verhindern, dass die MetaGer-Einstellungen versehentlich zurückgesetzt werden, wenn Sie Ihre Browserdaten löschen. ',
         'no-settings' => '- Bislang noch keine Einstellungen gesetzt -',
-        'loadSettings' => 'Hier finden Sie einen Link, den Sie als Startseite bzw. Lesezeichen einrichten können um Ihre aktuell gesetzen Einstellungen wiederherzustellen.',
+        'loadSettings' => 'Hier finden Sie einen Link, den Sie als Startseite oder Lesezeichen einrichten können, um Ihre aktuell gesetzten Einstellungen wiederherzustellen.',
         'yahoo' => '<b>Hinweis</b>: Leider dürfen wir Suchergebnisse von Yahoo nicht mehr zusammen mit denen anderer Suchmaschinen einblenden. Deshalb sind alle anderen Suchmaschinen jetzt deaktiviert solange Yahoo eingeschaltet ist.',
     ],
     'cost' => [
@@ -106,7 +106,7 @@ return [
     'payment-engine' => "Suchmaschine erfordert eingerichteten MetaGer Schlüssel",
     'text' => [
         '1' => 'Um Ihre Sucheinstellungen zu speichern, verwenden wir nicht-personenbeziehbare Cookies. Diese werden im Klartext in Ihrem Browser gespeichert.',
-        '2' => 'Nachfolgend sehen Sie alle für diesen Fokus verfügbaren Suchmaschinen. Mit einem Klick auf den Namen können Sie Ein-/Ausgeschaltet werden.',
+        '2' => 'Nachfolgend sehen Sie alle für diesen Fokus verfügbaren Suchmaschinen. Mit einem Klick auf den Namen können Sie sie ein- oder ausschalten.',
         '3' => 'An dieser Stelle können Sie Suchfilter dauerhaft setzen. Mit der Auswahl eines Suchfilters stehen nur noch Suchmaschinen zur Verfügung, welche diesen Filter unterstützen. Umgekehrt werden auch nur Suchfilter angezeigt, welche von der aktuellen Suchmaschinenauswahl unterstützt werden.',
         '4' => 'Hier können Sie Domains eintragen, welche aus Ihrer Suche ausgeschlossen werden sollen. Wenn Sie alle Subdomains einschließen wollen, starten Sie mit "*.". Eine Domain pro Zeile.',
     ],

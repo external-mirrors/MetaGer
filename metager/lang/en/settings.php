@@ -24,7 +24,7 @@ return [
     'hint' => [
         'header' => 'Restore all current settings',
         'loadSettings' => 'Here you will find a link that you can set as a home page or bookmark to restore your current settings.',
-        'hint' => 'These settings affect all foci and sub-pages!',
+        'hint' => 'These settings apply to all foci and sub-pages.',
         'addon' => 'By installing our <a href=":link" target="_blank" rel="noopener">browser extension</a>, you can prevent the MetaGer settings from being accidentally reset when you delete your browser data. ',
         'no-settings' => '- No settings have been set yet -',
         'yahoo' => '<b>Note</b>: Unfortunately, we are no longer allowed to display Yahoo search results together with those of other search engines. Therefore, all other search engines are now disabled as long as Yahoo is enabled.',
@@ -37,7 +37,7 @@ return [
     'add' => 'Add',
     'clear' => 'Clear black list',
     'copy' => 'Copy',
-    'darkmode' => 'Appearance',
+    'darkmode' => 'Color scheme',
     'suggestions' => [
         'heading' => 'Search Suggestions',
         'provider' => [

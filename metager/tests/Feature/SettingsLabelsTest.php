@@ -44,6 +44,18 @@ class SettingsLabelsTest extends TestCase
     }
 
     #[Test]
+    public function the_german_settings_page_reads_correctly(): void
+    {
+        $this->get('/de-DE/meta/settings?focus=web')
+            ->assertOk()
+            ->assertSee('Farbschema')
+            ->assertSee('Diese Einstellungen gelten für alle Fokusse und Unterseiten.')
+            ->assertSee('Mit einem Klick auf den Namen können Sie sie ein- oder ausschalten.')
+            ->assertSee('als Startseite oder Lesezeichen einrichten können, um Ihre aktuell gesetzten Einstellungen wiederherzustellen.')
+            ->assertDontSee('gesetzen');
+    }
+
+    #[Test]
     public function every_schema_label_exists_in_the_source_language(): void
     {
         // German, because that is the locale that adds the quotes setting.

@@ -28,11 +28,6 @@
           "type": "append",
           "prefix": "",
           "suffix": ""
-        },
-        "serper_shopping": {
-          "type": "append",
-          "prefix": "",
-          "suffix": ""
         }
       }
     },
@@ -71,11 +66,6 @@
           "suffix": ""
         },
         "serper_images": {
-          "type": "append",
-          "prefix": "",
-          "suffix": ""
-        },
-        "serper_shopping": {
           "type": "append",
           "prefix": "",
           "suffix": ""
@@ -259,16 +249,6 @@
           }
         },
         "serper_images": {
-          "get-parameter": "freshness",
-          "values": {
-            "h": "qdr:h",
-            "d": "qdr:d",
-            "w": "qdr:w",
-            "m": "qdr:m",
-            "y": "qdr:y"
-          }
-        },
-        "serper_shopping": {
           "get-parameter": "freshness",
           "values": {
             "h": "qdr:h",
@@ -583,51 +563,6 @@
           }
         },
         "serper_news": {
-          "get-parameter": "gl",
-          "values": {
-            "de_AT": "de_AT",
-            "de_DE": "de_DE",
-            "de_CH": "de_CH",
-            "en_AU": "en_AU",
-            "en_CA": "en_CA",
-            "en_IN": "en_IN",
-            "en_ID": "en_ID",
-            "en_IE": "en_IE",
-            "en_MY": "en_MY",
-            "en_NZ": "en_NZ",
-            "en_PH": "en_PH",
-            "en_ZA": "en_ZA",
-            "en_GB": "en_GB",
-            "en_US": "en_US",
-            "es_AR": "es_AR",
-            "es_CL": "es_CL",
-            "es_MX": "es_MX",
-            "es_ES": "es_ES",
-            "es_US": "es_US",
-            "ca_ES": "ca_ES",
-            "fr_BE": "fr_BE",
-            "fr_CA": "fr_CA",
-            "fr_FR": "fr_FR",
-            "fr_CH": "fr_CH",
-            "it_IT": "it_IT",
-            "nl_BE": "nl_BE",
-            "nl_NL": "nl_NL",
-            "pl_PL": "pl_PL",
-            "pt_BR": "pt-BR",
-            "da_DK": "da_DK",
-            "fi_FI": "fi_FI",
-            "no_NO": "nb_NO",
-            "sv_SE": "sv_SE",
-            "ru_RU": "ru_RU",
-            "ja_JP": "ja_JP",
-            "ko_KR": "ko_KR",
-            "tr_TR": "tr_TR",
-            "zh_HK": "zh-HK",
-            "zh_CN": "zh-CN",
-            "zh_TW": "zh-TW"
-          }
-        },
-        "serper_shopping": {
           "get-parameter": "gl",
           "values": {
             "de_AT": "de_AT",

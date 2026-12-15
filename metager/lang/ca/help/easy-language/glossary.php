@@ -38,8 +38,8 @@ return [
             '1' => 'És el cercador que feu servir sempre per cercar. <br> Sempre està seleccionat quan cerqueu. <br> Obriu el navegador. <br> Escriviu el que voleu cercar a la barra d\'adreces de dalt. <br> Aleshores cerqueu amb el cercador predeterminat.',
         ],
         "entry3" => [
-            '1' => 'Algunes coses ja estan ordenades dins el cercador perquè es trobin més fàcilment. <br> Per exemple, podeu fer servir la categoria de cerca <strong>Productes</strong> quan vulgueu comprar alguna cosa.',
-            '2' => 'A MetaGer hi ha cercadors adequats per a algunes categories de cerca. <br> Per exemple, cercadors especialitzats en productes.',
+            '1' => 'Algunes coses ja estan ordenades dins el cercador perquè es trobin més fàcilment. <br> Per exemple, podeu fer servir la categoria de cerca <strong>Notícies</strong> quan vulgueu llegir notícies actuals.',
+            '2' => 'A MetaGer hi ha cercadors adequats per a algunes categories de cerca. <br> Per exemple, cercadors especialitzats en notícies.',
         ],
         "entry4" => [
             '1' => 'Un filtre és un programa. <br> Amb ell podeu decidir què ha de mostrar el cercador. <br> Per exemple, només coses noves. <br> O només una llengua concreta.',

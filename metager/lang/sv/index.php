@@ -19,7 +19,6 @@ return [
         'bilder' => 'Bilder',
         'nachrichten' => 'Nyheter',
         'science' => 'Vetenskap',
-        'produkte' => 'Produkter',
         'maps' => 'Kartor',
     ],
     'adfree' => 'MetaGer-nyckel',

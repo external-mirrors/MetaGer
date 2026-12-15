@@ -11,18 +11,18 @@ use Log;
 /**
  * Everything the Serper endpoints share, so a Serper fact is stated once.
  *
- * `serper_web`, `serper_images`, `serper_news` and `serper_shopping` are four
- * paths on Google's Serper API behind one key, one country map and one billing
- * arrangement. Held as four independent classes they stated all of that four
- * times — and, being copies, they carried each other's mistakes:
+ * `serper_web`, `serper_images` and `serper_news` are three paths on Google's
+ * Serper API behind one key, one country map and one billing arrangement. Held
+ * as independent classes they stated all of that once each — and, being
+ * copies, they carried each other's mistakes:
  *
  *   - `SerperNews::getNext()` built its second page as `new Brave(...)`, so
  *     page two of a news search was handed to Brave's *web* parser, which reads
  *     a `web` property the Serper news response does not have. No news past the
  *     first page, and an error in the log rather than anywhere a user could see.
- *   - `SerperImages::getNext()` and `SerperShopping::getNext()` said
- *     `new Serper(...)` — the same defect one step less obvious, since Serper's
- *     web parser reads `organic` and an images response has none.
+ *   - `SerperImages::getNext()` said `new Serper(...)` — the same defect one
+ *     step less obvious, since Serper's web parser reads `organic` and an
+ *     images response has none.
  *
  * Only `Serper` itself paginated as itself. `new static` in one place is what
  * makes that class of mistake unavailable rather than merely absent, and
@@ -45,7 +45,7 @@ abstract class SerperBase extends Searchengine
      * an underscore and so take the splitting branch in [applySettings].
      *
      * `at_AT` is not a MetaGer market and matches nothing; it is kept because
-     * all four classes carried it and removing it is a behaviour question, not
+     * every class carried it and removing it is a behaviour question, not
      * a deduplication one.
      */
     protected const REGIONS = [
@@ -74,7 +74,7 @@ abstract class SerperBase extends Searchengine
     ];
 
     /**
-     * One index behind all four endpoints, so one description of it.
+     * One index behind all endpoints, so one description of it.
      *
      * This has to be here rather than in a constructor: `SearchEngineRegistry`
      * reads the static config and nothing else, so an engine whose display name

@@ -19,7 +19,6 @@ return [
         'bilder' => 'Immagini',
         'nachrichten' => 'Notizie',
         'science' => 'Scienza',
-        'produkte' => 'Prodotti',
         'maps' => 'Mappe',
     ],
     'adfree' => 'Chiave MetaGer',

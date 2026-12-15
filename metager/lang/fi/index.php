@@ -19,7 +19,6 @@ return [
         'bilder' => 'Kuvat',
         'nachrichten' => 'Uutiset',
         'science' => 'Tiede',
-        'produkte' => 'Tuotteet',
         'maps' => 'Kartat',
     ],
     'adfree' => 'MetaGer-avain',

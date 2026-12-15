@@ -30,7 +30,6 @@ return [
         'placeholder' => 'Introduza a sua chave MetaGer para iniciar a pesquisa.',
     ],
     'foki' => [
-        'produkte' => 'Produtos',
         'bilder' => 'Imagens',
         'web' => 'Web',
         'nachrichten' => 'Notícias',

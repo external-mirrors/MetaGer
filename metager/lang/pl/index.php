@@ -19,7 +19,6 @@ return [
         'bilder' => 'Obrazy',
         'nachrichten' => 'Aktualności',
         'science' => 'Nauka',
-        'produkte' => 'Produkty',
         'maps' => 'Mapy',
     ],
     'adfree' => 'Klucz MetaGer',

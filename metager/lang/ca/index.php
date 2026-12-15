@@ -27,7 +27,6 @@ return [
         'bilder' => 'Imatges',
         'nachrichten' => 'Notícies',
         'science' => 'Ciència',
-        'produkte' => 'Productes',
         'maps' => 'Mapes'
     ],
     'adfree' => 'Clau de MetaGer',

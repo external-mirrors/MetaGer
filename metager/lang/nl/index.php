@@ -16,7 +16,6 @@ return [
         'bilder' => 'Afbeeldingen',
         'nachrichten' => 'Nieuws',
         'science' => 'Wetenschap',
-        'produkte' => 'Producten',
         'maps' => 'Kaarten',
     ],
     'placeholder' => 'MetaGer: Beschermd zoeken en vinden',

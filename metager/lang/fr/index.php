@@ -17,7 +17,6 @@ return [
         'bilder' => 'Images',
         'nachrichten' => 'Actualités',
         'science' => 'Sciences',
-        'produkte' => 'Produits',
         'maps' => 'Cartes',
     ],
     'plugin' => 'Installer MetaGer',

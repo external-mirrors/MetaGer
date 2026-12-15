@@ -8,13 +8,13 @@ use Tests\Concerns\FakesSearchEngines;
 use Tests\TestCase;
 
 /**
- * What every Serper endpoint has to agree on, asserted across all four.
+ * What every Serper endpoint has to agree on, asserted across all of them.
  *
- * The four Serper parsers were copies of each other, and the copying is visible
- * in what they got wrong: three of the four built their *second page* as the
- * wrong class. `SerperNews` said `new Brave(...)` — page two of a news search
+ * The Serper parsers were copies of each other, and the copying is visible in
+ * what they got wrong: all but one built their *second page* as the wrong
+ * class. `SerperNews` said `new Brave(...)` — page two of a news search
  * handed to Brave's web parser, which looks for a property the response does
- * not have — and `SerperImages`/`SerperShopping` said `new Serper(...)`, the
+ * not have — and `SerperImages` said `new Serper(...)`, the
  * same defect one step less obvious. Only `serper_web` paginated as itself.
  *
  * Nothing about that is visible from a result page: the first page is correct
@@ -44,7 +44,6 @@ class SerperEngineConfigurationTest extends TestCase
             "web" => ["web", "serper_web", "organic", \app\Models\parserSkripte\Serper::class],
             "images" => ["bilder", "serper_images", "images", \app\Models\parserSkripte\SerperImages::class],
             "news" => ["nachrichten", "serper_news", "news", \app\Models\parserSkripte\SerperNews::class],
-            "shopping" => ["produkte", "serper_shopping", "shopping", \app\Models\parserSkripte\SerperShopping::class],
         ];
     }
 
@@ -142,7 +141,7 @@ class SerperEngineConfigurationTest extends TestCase
     /**
      * The second page of a Serper search is parsed by the same class as the
      * first. `new static` is what guarantees it; before the shared base each
-     * class named a class by hand and three named the wrong one.
+     * class named a class by hand and most named the wrong one.
      */
     #[DataProvider("endpoints")]
     public function testEveryEndpointPaginatesAsItself(string $fokus, string $engine, string $property, string $parser): void
@@ -181,7 +180,7 @@ class SerperEngineConfigurationTest extends TestCase
     /**
      * The display name reaches the static config, which is the only thing the
      * app's settings schema reads. Stated once in SerperBase::INFOS now, rather
-     * than in four constructors the registry cannot see.
+     * than in constructors the registry cannot see.
      */
     #[DataProvider("endpoints")]
     public function testEveryEndpointReportsItsDisplayName(string $fokus, string $engine, string $property, string $parser): void

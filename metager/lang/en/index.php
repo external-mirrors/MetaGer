@@ -27,7 +27,6 @@ return [
         'bilder' => 'Images',
         'nachrichten' => 'News',
         'science' => 'Science',
-        'produkte' => 'Products',
         'maps' => 'Maps'
     ],
     'adfree' => 'MetaGer key',

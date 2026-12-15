@@ -37,8 +37,8 @@ return [
             '1'=>'Das ist die Such-Maschine mit der Sie immer suchen. <br> Sie ist bei der Suche immer ausgewählt. <br> Sie öffnen Ihren Browser. <br> Sie geben das was Sie suchen wollen oben in die Adress-Leiste ein. <br> Dann sucht man mit der Standard-Such-Maschine.',
         ],
         "entry3"=> [
-            '1'=>'Manche Sachen sind in der Suchmaschine schon sortiert. <br> So kann man sie leichter finden. <br> Beispiel: Die Such-Kategorie <strong>Produkte</strong> kann man benutzen, wenn man etwas kaufen will.',
-            '2'=>'Bei MetaGer gibt es für manche Such-Kategorien passende Such-Maschinen. <br>Beispiel: spezialisierte Produktsuchmaschinen.',
+            '1'=>'Manche Sachen sind in der Suchmaschine schon sortiert. <br> So kann man sie leichter finden. <br> Beispiel: Die Such-Kategorie <strong>Nachrichten</strong> kann man benutzen, wenn man aktuelle Nachrichten lesen will.',
+            '2'=>'Bei MetaGer gibt es für manche Such-Kategorien passende Such-Maschinen. <br>Beispiel: spezialisierte Such-Maschinen für Nachrichten.',
         ],
         "entry4"=> [
             '1'=>'Ein Filter ist eine Software. <br> Damit kann man bestimmen, was die Such-Maschine anzeigen soll.<br> Zum Beispiel nur neue Sachen.<br> Oder nur eine bestimmte Sprache.',

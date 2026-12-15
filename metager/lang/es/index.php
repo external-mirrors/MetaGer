@@ -19,7 +19,6 @@ return [
         'bilder' => 'Imágenes',
         'nachrichten' => 'Noticias/Política',
         'science' => 'Ciencia',
-        'produkte' => 'Productos',
         'maps' => 'Mapas',
     ],
     'adfree' => 'Clave de MetaGer',

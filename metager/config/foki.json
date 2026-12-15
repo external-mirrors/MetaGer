@@ -36,15 +36,6 @@
       "brave_news"
     ]
   },
-  "produkte": {
-    "display-name": "index.foki.produkte",
-    "sumas": [
-      "serper_shopping"
-    ],
-    "main": [
-      "serper_shopping"
-    ]
-  },
   "science": {
     "display-name": "Wissenschaft",
     "sumas": [

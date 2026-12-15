@@ -7,10 +7,9 @@ use Tests\Concerns\FakesSearchEngines;
 use Tests\TestCase;
 
 /**
- * `serper_news` and `serper_shopping` copied `serper_web`'s parser, and copied
- * its bug along with it: each reads one "description" field off every result
- * unconditionally -- `snippet` for news, `delivery` for shopping -- unlike
- * every other optional field on the same object, which is guarded with
+ * `serper_news` copied `serper_web`'s parser, and copied its bug along with it:
+ * it read `snippet` off every result unconditionally, unlike every other
+ * optional field on the same object, which is guarded with
  * `property_exists()`. See SerperMissingSnippetTest for `serper_web` itself
  * and the production log entries this class of bug produced.
  *
@@ -43,7 +42,6 @@ class SerperMissingOptionalFieldsTest extends TestCase
     {
         return [
             "news" => ["nachrichten", "serper_news", "news", "snippet"],
-            "shopping" => ["produkte", "serper_shopping", "shopping", "delivery"],
         ];
     }
 

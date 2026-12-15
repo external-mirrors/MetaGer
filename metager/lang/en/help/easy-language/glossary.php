@@ -38,8 +38,8 @@ return [
             '1' => 'This is the search engine you always use for searching. <br> It is always selected when you search. <br> You open your browser. <br> You enter what you want to search for in the address bar at the top. <br> Then you search with the standard search engine.',
         ],
         "entry3" => [
-            '1' => 'Some things are already sorted in the search engine to make them easier to find. <br> For example, you can use the search category <strong>Products</strong> when you want to buy something.',
-            '2' => 'At MetaGer, there are suitable search engines for some search categories. <br> For example, specialized product search engines.',
+            '1' => 'Some things are already sorted in the search engine to make them easier to find. <br> For example, you can use the search category <strong>News</strong> when you want to read current news.',
+            '2' => 'At MetaGer, there are suitable search engines for some search categories. <br> For example, specialized news search engines.',
         ],
         "entry4" => [
             '1' => 'A filter is a software. <br> With it, you can determine what the search engine should display. <br> For example, only new things. <br> Or only a specific language.',

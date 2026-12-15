@@ -19,7 +19,6 @@ return [
         'bilder' => 'Billeder',
         'nachrichten' => 'Nyheder',
         'science' => 'Videnskab',
-        'produkte' => 'Produkter',
         'maps' => 'Kort',
     ],
     'adfree' => 'MetaGer-nøgle',

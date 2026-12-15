@@ -14,3 +14,6 @@ metager/database/databases/
 
 # Editor swap and lock files (vim .*.swp, nano writes the same name as a lock)
 .*.sw[a-p]
+
+# Agent instructions live outside the repo
+CLAUDE.local.md

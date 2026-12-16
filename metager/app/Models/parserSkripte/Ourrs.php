@@ -96,7 +96,7 @@ class Ourrs extends Searchengine
             'cache-duration' => -1,
             'disabled' => false,
             'filter-opt-in' => false,
-            'cost' => 0,
+            'cost' => 0.2,
             'infos' => [
                 'homepage' => 'https://ourrs.eu/',
                 'index_name' => 'Open Web Index',

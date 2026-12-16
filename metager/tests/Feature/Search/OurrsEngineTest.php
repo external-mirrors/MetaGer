@@ -346,4 +346,29 @@ class OurrsEngineTest extends TestCase
 
         $this->assertContains("BASE", $fetcher->queuedEngines());
     }
+
+    /** @return array<string, array{0: string, 1: string}> */
+    public static function engines(): array
+    {
+        return [
+            "web" => ["web", "ourrs"],
+            "science" => ["science", "ourrs_science"],
+        ];
+    }
+
+    #[DataProvider("engines")]
+    public function testTurningItOnAddsPointTwoTokenToTheSearch(string $focus, string $engine): void
+    {
+        $this->actingAsSearchUser();
+        $this->fakeEngineResponses([]);
+
+        $this->get("/de-DE/meta/meta.ger3?eingabe=kaffee&focus=$focus");
+        $without = app(Searchengines::class)->getRawSearchCost();
+
+        $this->forgetRequestScopedServices();
+        $this->get("/de-DE/meta/meta.ger3?eingabe=kaffee&focus=$focus&$engine=on");
+        $with = app(Searchengines::class)->getRawSearchCost();
+
+        $this->assertEqualsWithDelta(0.2, $with - $without, 0.0001);
+    }
 }

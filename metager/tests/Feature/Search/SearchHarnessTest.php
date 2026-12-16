@@ -164,4 +164,24 @@ class SearchHarnessTest extends TestCase
         $response->assertOk();
         $response->assertDontSee("https://example.org/kaffee", false);
     }
+
+    /**
+     * Only the last fake used to be cleaned up, so the first one's answers
+     * stayed in Redis for whichever test of the same worker searched the same
+     * thing next.
+     */
+    public function testEveryFakeOfATestIsCleanedUp(): void
+    {
+        $this->actingAsSearchUser();
+        $first = $this->fakeEngineResponses(["brave" => $this->engineFixture("brave-web.json")]);
+        $this->get("/meta/meta.ger3?eingabe=kaffee&focus=web")->assertOk();
+        $this->fakeEngineResponses([]);
+
+        $hash = $first->missions()[0]["resulthash"];
+        $this->assertSame(1, (int) $this->app->make("redis")->exists($hash), "The search left nothing to clean up.");
+
+        $this->callBeforeApplicationDestroyedCallbacks();
+
+        $this->assertSame(0, (int) $this->app->make("redis")->exists($hash));
+    }
 }

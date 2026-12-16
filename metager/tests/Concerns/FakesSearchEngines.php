@@ -24,8 +24,6 @@ use Tests\Support\RecordingRedis;
  */
 trait FakesSearchEngines
 {
-    private ?FakeFetcher $fakeFetcher = null;
-
     /**
      * Answer every engine in $bodies with the given raw upstream response, and
      * every other engine with nothing.
@@ -38,24 +36,23 @@ trait FakesSearchEngines
      */
     protected function fakeEngineResponses(array $bodies): FakeFetcher
     {
-        $this->fakeFetcher = new FakeFetcher($this->app->make("redis"), $bodies);
+        $fetcher = new FakeFetcher($this->app->make("redis"), $bodies);
 
         // Swap the facade root. The search path reaches Redis through the facade
         // rather than an injected dependency, so this is the seam that exists;
         // clearResolvedInstances is what makes the facade let go of the manager
         // it has already cached.
-        $this->app->instance("redis", $this->fakeFetcher);
+        $this->app->instance("redis", $fetcher);
         Redis::clearResolvedInstances();
 
         // Registered here rather than left to each test's tearDown, because
         // forgetting it does not fail the test that forgot — it fails some later
         // test that happens to search the same term, with results it never
-        // provided. See FakeFetcher::forgetServedResults.
-        $this->beforeApplicationDestroyed(function (): void {
-            $this->fakeFetcher?->forgetServedResults();
-        });
+        // provided. See FakeFetcher::forgetServedResults. A test
+        // that fakes twice cleans up after both.
+        $this->beforeApplicationDestroyed(fn() => $fetcher->forgetServedResults());
 
-        return $this->fakeFetcher;
+        return $fetcher;
     }
 
     /**

@@ -89,7 +89,7 @@ class RemovalController extends Controller
      * engines that are not switched off count; a provider missing here gets
      * no card.
      *
-     * Mojeek, Staan and Polias are off only *by default* (`disabledByDefault`): a
+     * Mojeek, Staan, Polias and OURRS are off only *by default* (`disabledByDefault`): a
      * user can opt in, so their results can be on MetaGer and they count.
      *
      * @return array<string, string[]>

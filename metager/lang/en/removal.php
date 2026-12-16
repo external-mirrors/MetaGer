@@ -56,6 +56,7 @@ return [
         'mojeek' => 'Mojeek runs its own index and does not edit its results by hand. It removes pages for legal reasons on request; write to it through its contact page and name the exact URLs.',
         'staan' => 'Staan is the search interface of European Search Perspective. It takes requests about personal data through its own form; fill in every field and attach the supporting documents. The removal only affects the Staan index.',
         'polias' => 'Polias runs its own index and has no form. Write to hallo@polias.eu with the page’s address and the reason.',
+        'ourrs' => 'OURRS is the University of Passau’s search over the Open Web Index. Request the removal with the Open Web Index’s takedown form; you sign in with a code sent to your email address. Once the request is approved, the page is also removed from OURRS.',
         'pixabay' => 'Pixabay hosts the pictures itself. Use the report form or the report button on the picture’s page on Pixabay.',
         'suma' => ':name is run by SUMA-EV, the association behind MetaGer. It has no index of its own, but searches the posts on a few Mastodon servers. Once a server deletes or hides a post, :name no longer finds it. Each result shows the server it comes from; ask the people who run that server to delete or hide the post.',
         'nolm' => 'Nolm is SUMA-EV’s own search engine, separate from MetaGer. It has no index of its own, but shows what the Open Web Index holds. So what is removed there is also gone from Nolm. Request the removal with the Open Web Index’s takedown form.',

@@ -9,6 +9,16 @@
       "match": "first",
       "optional-parameter": "multisite",
       "sumas": {
+        "ourrs": {
+          "type": "append",
+          "prefix": "",
+          "suffix": ""
+        },
+        "ourrs_science": {
+          "type": "append",
+          "prefix": "",
+          "suffix": ""
+        },
         "brave": {
           "type": "append",
           "prefix": "",
@@ -46,6 +56,16 @@
           "suffix": ""
         },
         "staan": {
+          "type": "append",
+          "prefix": "site:",
+          "suffix": ""
+        },
+        "ourrs": {
+          "type": "append",
+          "prefix": "site:",
+          "suffix": ""
+        },
+        "ourrs_science": {
           "type": "append",
           "prefix": "site:",
           "suffix": ""
@@ -659,6 +679,47 @@
             "de_DE": "de",
             "de_AT": "at",
             "de_CH": "ch"
+          }
+        },
+        "ourrs": {
+          "get-parameter": "languages",
+          "values": {
+            "de_AT": "de",
+            "de_DE": "de",
+            "de_CH": "de",
+            "en_AU": "en",
+            "en_CA": "en",
+            "en_IN": "en",
+            "en_ID": "en",
+            "en_IE": "en",
+            "en_MY": "en",
+            "en_NZ": "en",
+            "en_PH": "en",
+            "en_ZA": "en",
+            "en_GB": "en",
+            "en_US": "en",
+            "es_AR": "es",
+            "es_CL": "es",
+            "es_MX": "es",
+            "es_ES": "es",
+            "es_US": "es",
+            "ca_ES": "ca",
+            "fr_BE": "fr",
+            "fr_CA": "fr",
+            "fr_FR": "fr",
+            "fr_CH": "fr",
+            "it_IT": "it",
+            "nl_BE": "nl",
+            "nl_NL": "nl",
+            "pl_PL": "pl",
+            "pt_BR": "pt",
+            "pt_PT": "pt",
+            "da_DK": "da",
+            "fi_FI": "fi",
+            "no_NO": "nb,no,nn",
+            "sv_SE": "sv",
+            "ru_RU": "ru",
+            "tr_TR": "tr"
           }
         },
         "polias_news": {

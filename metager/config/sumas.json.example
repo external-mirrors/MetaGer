@@ -13,5 +13,10 @@
         "request-header": {
             "Authorization": "Bearer your-secret-api-key"
         }
+    },
+    "ourrs": {
+        "request-header": {
+            "Authorization": "Bearer your-secret-api-key"
+        }
     }
 }

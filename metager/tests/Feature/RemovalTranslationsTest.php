@@ -29,6 +29,7 @@ class RemovalTranslationsTest extends TestCase
         'providers.brave' => ['privacy@brave.com', 'RTBF request'],
         'providers.polias' => ['hallo@polias.eu'],
         'providers.staan' => ['European Search Perspective'],
+        'providers.ourrs' => ['OURRS', 'Passau', 'Open Web Index'],
         'providers.suma' => [':name', 'SUMA-EV', 'Mastodon'],
         'providers.servers' => [':name'],
         'providers.website' => ['BASE'],

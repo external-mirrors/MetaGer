@@ -572,6 +572,24 @@ class RemovalPageTest extends TestCase
             ->assertDontSee("report.qwant.com/removal", false);
     }
 
+    /**
+     * OURRS searches the Open Web Index, whose takedown form takes every kind
+     * of request and covers ourrs.eu too
+     * (openwebindex.eu/docs/how-we-handle-takedowns, checked 2026-12-16).
+     */
+    public function testTheOurrsCardLinksTheOpenWebIndexForm(): void
+    {
+        $this->assertSame("ourrs", config("removal_providers.engines.ourrs"));
+        $this->assertSame("ourrs", config("removal_providers.engines.ourrs_science"));
+
+        $content = $this->get("/de-DE/entfernen")->assertOk()->getContent();
+        $card = $this->card($content, "ourrs");
+
+        $this->assertSame(3, substr_count($card, 'href="https://openwebindex.eu/takedown"'));
+        $this->assertStringContainsString("Universität Passau", $card);
+        $this->assertStringContainsString("Web, Wissenschaft", $card);
+    }
+
     /** @return array<string, array{0: string, 1: string}> */
     public static function guideAndContactTexts(): array
     {

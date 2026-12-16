@@ -59,6 +59,7 @@ return [
         'mojeek' => 'mojeek',
         'staan' => 'staan',
         'polias' => 'polias',
+        'ourrs' => 'ourrs',
         // bilder
         'brave_images' => 'brave',
         'serper_images' => 'google',
@@ -70,6 +71,7 @@ return [
         'polias_news' => 'polias',
         // science
         'BASE' => 'website',
+        'ourrs_science' => 'ourrs',
     ],
 
     'providers' => [
@@ -148,6 +150,22 @@ return [
             ],
             'contact' => 'https://polias.eu/fragen',
             'note' => 'removal.providers.polias',
+        ],
+        // OURRS (University of Passau) searches the Open Web Index, whose one
+        // form takes every kind of request. An approved one is also removed
+        // from ourrs.eu: https://openwebindex.eu/docs/how-we-handle-takedowns
+        // (checked 2026-12-16).
+        'ourrs' => [
+            'type' => 'provider',
+            'name' => 'OURRS',
+            'anchor' => 'ourrs',
+            'links' => [
+                'personal_data' => 'https://openwebindex.eu/takedown',
+                'outdated' => 'https://openwebindex.eu/takedown',
+                'legal' => 'https://openwebindex.eu/takedown',
+            ],
+            'contact' => 'https://ourrs.eu/impressum',
+            'note' => 'removal.providers.ourrs',
         ],
         'pixabay' => [
             'type' => 'provider',

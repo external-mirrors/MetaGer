@@ -6,7 +6,8 @@
       "brave",
       "serper_web",
       "staan",
-      "polias"
+      "polias",
+      "ourrs"
     ],
     "main": [
       "brave"
@@ -39,7 +40,8 @@
   "science": {
     "display-name": "Wissenschaft",
     "sumas": [
-      "BASE"
+      "BASE",
+      "ourrs_science"
     ],
     "main": [
       "BASE"

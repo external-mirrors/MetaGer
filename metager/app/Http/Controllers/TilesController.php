@@ -46,7 +46,7 @@ class TilesController extends Controller
             // Phase out old Authorization @deprecated 18.07.2025
             app(Authorization::class)->canDoAuthenticatedSearch(false)
         ) {
-            $dd = new DeviceDetector(Request::header("user-agent"), ClientHints::factory($_SERVER));
+            $dd = new DeviceDetector(Request::header("user-agent") ?? "", ClientHints::factory($_SERVER));
             $dd->setCache(new LaravelCache());
             // As in App\Support\Browser: the bundled YAML parser costs about a
             // second of CPU here whenever the regex lists are not cached.

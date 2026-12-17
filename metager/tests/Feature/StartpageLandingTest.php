@@ -343,4 +343,23 @@ class StartpageLandingTest extends TestCase
         $response->assertDontSee('href="/help/anonymous-token"', false);
         $response->assertDontSee("/keys/help/", false);
     }
+
+    /**
+     * Regression for METAGER-1BD: a monitor's HEAD request with a key and no
+     * User-Agent header. The plugin tile handed the missing header straight to
+     * DeviceDetector, whose constructor only takes a string.
+     */
+    public function testTheSignedInStartpageRendersWithoutAUserAgent(): void
+    {
+        $this->signIn();
+
+        $response = $this
+            ->withServerVariables(["HTTP_USER_AGENT" => null])
+            ->get("/")
+            ->assertOk();
+
+        // An unknown browser gets the plugin page, not one browser's store.
+        $response->assertSee('id="plugin-btn"', false);
+        $response->assertSee(route("plugin"), false);
+    }
 }

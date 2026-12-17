@@ -173,4 +173,33 @@ class CookieCarryingUrlGeneratorTest extends TestCase
 
         $this->assertSame("https://example.com/foo", url("https://example.com/foo"));
     }
+
+    /**
+     * For a URL that outlives the visit (the QR code of a key): nothing from
+     * this request in it, and carrying is back on afterwards.
+     */
+    public function testWithoutCarryLeavesTheKeyAndTheSettingsOut(): void
+    {
+        $this->asRequest(Request::create("/?key=" . self::KEY . "&dark_mode=2"));
+
+        $this->assertSame(
+            parse_url(route("account"), PHP_URL_PATH),
+            URL::withoutCarry(fn() => route("account", [], false))
+        );
+        $this->assertStringContainsString("dark_mode=2", route("account"));
+        $this->assertStringContainsString("key=" . self::KEY, route("account"));
+    }
+
+    public function testCarryingResumesAfterWithoutCarryThrows(): void
+    {
+        $this->asRequest(Request::create("/?key=" . self::KEY));
+
+        try {
+            URL::withoutCarry(fn() => route("no-such-route"));
+            $this->fail("route() accepted a route that does not exist");
+        } catch (\Symfony\Component\Routing\Exception\RouteNotFoundException) {
+        }
+
+        $this->assertStringContainsString("key=" . self::KEY, route("account"));
+    }
 }

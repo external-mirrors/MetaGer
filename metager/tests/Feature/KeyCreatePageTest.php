@@ -199,6 +199,40 @@ class KeyCreatePageTest extends TestCase
     }
 
     /**
+     * Auch Einstellungen aus der Adresszeile stehen nicht im QR-Code.
+     *
+     * Regression zu METAGER-1BE: wer keine Cookies annimmt, trägt seine
+     * Einstellungen in der Query, und CookieCarryingUrlGenerator hängt sie an
+     * jeden erzeugten URL — auch an den im QR-Code. Mit genug davon passte er
+     * in keinen mehr („Data too big“), und statt eines Schlüssels kam ein 500.
+     */
+    public function testTheQrCodeDoesNotCarryTheSettingsOfACookieBlindVisitor(): void
+    {
+        $this->keyserverIssues();
+
+        $expected = (new Builder(
+            data: config("app.url") . "/de-DE/meta/settings/load-settings?key=" . self::A_KEY,
+            errorCorrectionLevel: ErrorCorrectionLevel::High,
+        ))
+            ->build()
+            ->getDataUri();
+
+        // Mehr, als der größte QR-Code bei dieser Fehlerkorrektur fasst
+        // (1273 Byte).
+        $settings = ["dark_mode" => "2"];
+        for ($i = 0; $i < 60; $i++) {
+            $settings["web_engine_engine-number-$i"] = "off";
+        }
+
+        $this
+            ->get("/de-DE/schluessel-erstellen?" . http_build_query($settings))
+            ->assertOk()
+            ->assertSee($expected, false)
+            // Im Lesezeichen gehören sie dagegen hin.
+            ->assertSee("web_engine_engine-number-59=off", false);
+    }
+
+    /**
      * Das Bild wird auch zum Herunterladen angeboten.
      *
      * Die Anmeldeseite fragt nach „der Sicherungsdatei mit dem QR-Code, die Sie

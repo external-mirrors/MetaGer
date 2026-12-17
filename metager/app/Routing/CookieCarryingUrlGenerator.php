@@ -43,12 +43,12 @@ use Illuminate\Routing\UrlGenerator;
 class CookieCarryingUrlGenerator extends UrlGenerator
 {
     /**
-     * Set for the duration of a `signedRoute()` call. It calls `$this->route()`
-     * twice internally — once to compute the signature, once for the final
-     * URL — and both must see the same, unmodified parameters. Left to carry
-     * as normal, the key would end up baked into the signed payload itself,
-     * travelling wherever that signed URL travels (an email, a shared link)
-     * long after this visit is over.
+     * Set for the duration of a `withoutCarry()` call. `signedRoute()` is one:
+     * it calls `$this->route()` twice internally — once to compute the
+     * signature, once for the final URL — and both must see the same,
+     * unmodified parameters. Left to carry as normal, the key would end up
+     * baked into the signed payload itself, travelling wherever that signed
+     * URL travels (an email, a shared link) long after this visit is over.
      */
     private bool $suppressCarry = false;
 
@@ -120,12 +120,28 @@ class CookieCarryingUrlGenerator extends UrlGenerator
 
     public function signedRoute($name, $parameters = [], $expiration = null, $absolute = true)
     {
+        return $this->withoutCarry(fn() => parent::signedRoute($name, $parameters, $expiration, $absolute));
+    }
+
+    /**
+     * Runs `$build` with nothing carried into the URLs it generates.
+     *
+     * For a URL that is not a link on this page but is kept beyond the visit,
+     * such as the one in a key's QR code ({@see \App\Authentication\KeyBackup}).
+     *
+     * @template T
+     * @param \Closure(): T $build
+     * @return T
+     */
+    public function withoutCarry(\Closure $build): mixed
+    {
+        $previous = $this->suppressCarry;
         $this->suppressCarry = true;
 
         try {
-            return parent::signedRoute($name, $parameters, $expiration, $absolute);
+            return $build();
         } finally {
-            $this->suppressCarry = false;
+            $this->suppressCarry = $previous;
         }
     }
 

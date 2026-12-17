@@ -6,6 +6,7 @@ use App\SearchSettings;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\URL;
 
 /**
  * Die beiden Wege zurück in ein Konto, die man aufbewahren kann.
@@ -70,7 +71,10 @@ final class KeyBackup
     public static function qrDataUri(string $key): string
     {
         return (new Builder(
-            data: route("loadSettings", ["key" => $key]),
+            // Ohne withoutCarry() hinge der URL-Generator die Einstellungen
+            // eines Besuchers ohne Cookies an, und mit genug davon passt der
+            // URL in keinen QR-Code mehr (GlitchTip METAGER-1BE).
+            data: URL::withoutCarry(fn() => route("loadSettings", ["key" => $key])),
             // Hoch, wie beim Spenden-QR: dieses Bild wird abfotografiert,
             // ausgedruckt und in Ordnern aufbewahrt, und was es trägt, ist der
             // einzige Weg zurück in ein Konto.

@@ -1,0 +1,133 @@
+{{- if .Values.backup.enabled }}
+{{- $labels := include "chart.componentLabels" (dict "root" . "component" "backup") }}
+{{- /*
+Nightly borg backup of the database, which is almost only the search query log.
+Off everywhere but production (.gitlab/production.yaml). See docs/backup.md.
+
+Two kinds of archive:
+  history-*   the finished tables in backup.history, once. A run that finds no such
+              archive makes it; nothing ever prunes it.
+  metager-*   everything else, every night. A table nobody listed as finished is
+              always in here, so a new one is never missed.
+*/}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "chart.fullname" . }}-backup-cache
+  labels:
+    {{- $labels | nindent 4 }}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: {{ .Values.backup.storageClassName }}
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "chart.fullname" . }}-backup
+  labels:
+    {{- $labels | nindent 4 }}
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  timeZone: Europe/Berlin
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 21600
+      template:
+        metadata:
+          labels:
+            {{- $labels | nindent 12 }}
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          initContainers:
+            - name: check-history
+              image: {{ .Values.backup.borgImage }}
+              command: [/bin/sh, -c]
+              args:
+                - |
+                  set -eu
+                  borg list --lock-wait 1800 --short --glob-archives 'history-*' "$BORG_REPO" > /tmp/history
+                  if [ -s /tmp/history ]; then echo "history is archived: $(cat /tmp/history)"; else touch /dump/need-history; fi
+              env: &borgEnv
+                - { name: BORG_REPO, value: {{ .Values.backup.repository | quote }} }
+                - { name: BORG_RSH, value: "ssh -i /run/secrets/borg/id_rsa -o IdentitiesOnly=yes -o UserKnownHostsFile=/run/secrets/borg/known_hosts" }
+                - name: BORG_PASSPHRASE
+                  valueFrom: { secretKeyRef: { name: {{ .Values.backup.existingSecret }}, key: BORG_PASSPHRASE } }
+              volumeMounts: &borgMounts
+                - { name: dump, mountPath: /dump }
+                - { name: cache, mountPath: /root/.cache/borg }
+                - { name: borg, mountPath: /run/secrets/borg, readOnly: true }
+            - name: pg-dump
+              image: "{{ .Values.backup.postgres.repository }}:{{ .Values.backup.postgres.tag }}"
+              command: [/bin/bash, -c]
+              # The login is the app's own, from the .env every deploy writes.
+              args:
+                - |
+                  set -euo pipefail
+                  env_value() { sed -n "s/^$1=//p" /run/secrets/app/.env | tail -n 1 | tr -d "\"'\r"; }
+                  export PGHOST={{ .Values.backup.databaseHost }}
+                  export PGDATABASE="$(env_value DB_DATABASE)" PGUSER="$(env_value DB_USERNAME)" PGPASSWORD="$(env_value DB_PASSWORD)"
+                  mkdir -p /dump/nightly /dump/history
+                  pg_dump{{ range .Values.backup.history }} --exclude-table-data='{{ . }}'{{ end }} -f /dump/nightly/metager.sql
+                  if [ -e /dump/need-history ]; then
+                    pg_dump --data-only -Fc --compress=zstd:6{{ range .Values.backup.history }} --table='{{ . }}'{{ end }} -f /dump/history/history.dump
+                  fi
+                  ls -l /dump/nightly /dump/history
+              volumeMounts:
+                - { name: dump, mountPath: /dump }
+                - { name: app-env, mountPath: /run/secrets/app, readOnly: true }
+          containers:
+            - name: borg
+              image: {{ .Values.backup.borgImage }}
+              command: [/bin/sh, -c]
+              # --lock-wait on every call: borg 1.2 has no BORG_LOCK_WAIT.
+              # --keep-monthly -1 is "every month, forever".
+              args:
+                - |
+                  set -eu
+                  cd /dump
+                  if [ -e need-history ]; then
+                    borg create --lock-wait 1800 --compression none --stats "$BORG_REPO::history-{now:%Y-%m-%dT%H:%M:%S}" history
+                  fi
+                  borg create --lock-wait 1800 --compression zstd --stats "$BORG_REPO::metager-{now:%Y-%m-%dT%H:%M:%S}" nightly
+                  borg prune --lock-wait 1800 --glob-archives 'metager-*' --keep-within 2d --keep-daily 31 --keep-monthly -1 "$BORG_REPO"
+                  if [ "$(date +%u)" = 7 ]; then borg compact --lock-wait 1800 "$BORG_REPO"; fi
+              env: *borgEnv
+              volumeMounts: *borgMounts
+          volumes:
+            # Not an emptyDir: the first run writes the whole history here, and the
+            # workers do not have that much disk to spare.
+            - name: dump
+              ephemeral:
+                volumeClaimTemplate:
+                  spec:
+                    accessModes: [ReadWriteOnce]
+                    storageClassName: {{ .Values.backup.storageClassName }}
+                    resources: { requests: { storage: {{ .Values.backup.dumpSize }} } }
+            - name: cache
+              persistentVolumeClaim: { claimName: {{ include "chart.fullname" . }}-backup-cache }
+            - name: borg
+              secret:
+                secretName: {{ .Values.backup.existingSecret }}
+                defaultMode: 0400
+                items: [{ key: id_rsa, path: id_rsa }, { key: known_hosts, path: known_hosts }]
+            - name: app-env
+              secret:
+                secretName: {{ template "secret_name" . }}
+                items: [{ key: ENV_PRODUCTION, path: .env }]
+          {{- with .Values.nodeSelector }}
+          nodeSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.tolerations }}
+          tolerations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- end }}

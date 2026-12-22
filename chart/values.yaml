@@ -190,6 +190,28 @@ affinity: {}
 # A map, not a list: the templates iterate it with `range $name, $value`.
 env: {}
 
+# Nightly off-site backup of the database (templates/backup.yaml, docs/backup.md).
+# Off by default and on in .gitlab/production.yaml only: development and review apps
+# must never write into production's repository.
+backup:
+  enabled: false
+  schedule: "20 2 * * *"
+  # borg over ssh. The repository and the Secret are made by hand, see docs/backup.md.
+  repository: ""
+  existingSecret: metager-backup
+  # The read-only service, so a dump does not load the primary.
+  databaseHost: database-ro.postgresql
+  # pg_dump patterns of tables that are finished: archived once, left out of the
+  # nightly dump. List a table only when nothing writes to it any more.
+  history: []
+  storageClassName: rook-ceph-block
+  dumpSize: 40Gi
+  borgImage: registry.metager.de/dominik/borgbackup
+  # The same major as the server; pg_dump refuses a newer server.
+  postgres:
+    repository: postgres
+    tag: "17"
+
 # Valkey (cloudpirates/valkey), replacing the self-hosted redis-sentinel chart.
 #
 # This is a cache, not a store: nothing here survives a restart on purpose, which

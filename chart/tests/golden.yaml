@@ -336,6 +336,26 @@ data:
     echo "Valkey Sentinel preStop hook completed"
     exit 0
 ---
+# Source: chart/templates/backup.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: golden-backup-cache
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-backup
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+    app.kubernetes.io/component: backup
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: rook-ceph-block
+  resources:
+    requests:
+      storage: 1Gi
+---
 # Source: chart/charts/valkey/templates/sentinel-master-proxy-service.yaml
 apiVersion: v1
 kind: Service
@@ -2253,6 +2273,126 @@ spec:
               topologyKey: kubernetes.io/hostname
             weight: 100
       terminationGracePeriodSeconds: 60
+---
+# Source: chart/templates/backup.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: golden-backup
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-backup
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+    app.kubernetes.io/component: backup
+spec:
+  schedule: "20 2 * * *"
+  timeZone: Europe/Berlin
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 21600
+      template:
+        metadata:
+          labels:
+            helm.sh/chart: chart-<version>
+            app.kubernetes.io/name: golden-backup
+            app.kubernetes.io/instance: golden
+            app.kubernetes.io/version: <version>
+            app.kubernetes.io/managed-by: Helm
+            app: golden
+            app.kubernetes.io/component: backup
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          initContainers:
+            - name: check-history
+              image: registry.metager.de/dominik/borgbackup
+              command: [/bin/sh, -c]
+              args:
+                - |
+                  set -eu
+                  borg list --lock-wait 1800 --short --glob-archives 'history-*' "$BORG_REPO" > /tmp/history
+                  if [ -s /tmp/history ]; then echo "history is archived: $(cat /tmp/history)"; else touch /dump/need-history; fi
+              env: &borgEnv
+                - { name: BORG_REPO, value: "ssh://backup@backup.example:23/./metager_db" }
+                - { name: BORG_RSH, value: "ssh -i /run/secrets/borg/id_rsa -o IdentitiesOnly=yes -o UserKnownHostsFile=/run/secrets/borg/known_hosts" }
+                - name: BORG_PASSPHRASE
+                  valueFrom: { secretKeyRef: { name: metager-backup, key: BORG_PASSPHRASE } }
+              volumeMounts: &borgMounts
+                - { name: dump, mountPath: /dump }
+                - { name: cache, mountPath: /root/.cache/borg }
+                - { name: borg, mountPath: /run/secrets/borg, readOnly: true }
+            - name: pg-dump
+              image: "postgres:golden"
+              command: [/bin/bash, -c]
+              # The login is the app's own, from the .env every deploy writes.
+              args:
+                - |
+                  set -euo pipefail
+                  env_value() { sed -n "s/^$1=//p" /run/secrets/app/.env | tail -n 1 | tr -d "\"'\r"; }
+                  export PGHOST=database-ro.postgresql
+                  export PGDATABASE="$(env_value DB_DATABASE)" PGUSER="$(env_value DB_USERNAME)" PGPASSWORD="$(env_value DB_PASSWORD)"
+                  mkdir -p /dump/nightly /dump/history
+                  pg_dump --exclude-table-data='public.logs' --exclude-table-data='public.logs_partitioned_2024_*' -f /dump/nightly/metager.sql
+                  if [ -e /dump/need-history ]; then
+                    pg_dump --data-only -Fc --compress=zstd:6 --table='public.logs' --table='public.logs_partitioned_2024_*' -f /dump/history/history.dump
+                  fi
+                  ls -l /dump/nightly /dump/history
+              volumeMounts:
+                - { name: dump, mountPath: /dump }
+                - { name: app-env, mountPath: /run/secrets/app, readOnly: true }
+          containers:
+            - name: borg
+              image: registry.metager.de/dominik/borgbackup
+              command: [/bin/sh, -c]
+              # --lock-wait on every call: borg 1.2 has no BORG_LOCK_WAIT.
+              # --keep-monthly -1 is "every month, forever".
+              args:
+                - |
+                  set -eu
+                  cd /dump
+                  if [ -e need-history ]; then
+                    borg create --lock-wait 1800 --compression none --stats "$BORG_REPO::history-{now:%Y-%m-%dT%H:%M:%S}" history
+                  fi
+                  borg create --lock-wait 1800 --compression zstd --stats "$BORG_REPO::metager-{now:%Y-%m-%dT%H:%M:%S}" nightly
+                  borg prune --lock-wait 1800 --glob-archives 'metager-*' --keep-within 2d --keep-daily 31 --keep-monthly -1 "$BORG_REPO"
+                  if [ "$(date +%u)" = 7 ]; then borg compact --lock-wait 1800 "$BORG_REPO"; fi
+              env: *borgEnv
+              volumeMounts: *borgMounts
+          volumes:
+            # Not an emptyDir: the first run writes the whole history here, and the
+            # workers do not have that much disk to spare.
+            - name: dump
+              ephemeral:
+                volumeClaimTemplate:
+                  spec:
+                    accessModes: [ReadWriteOnce]
+                    storageClassName: rook-ceph-block
+                    resources: { requests: { storage: 40Gi } }
+            - name: cache
+              persistentVolumeClaim: { claimName: golden-backup-cache }
+            - name: borg
+              secret:
+                secretName: metager-backup
+                defaultMode: 0400
+                items: [{ key: id_rsa, path: id_rsa }, { key: known_hosts, path: known_hosts }]
+            - name: app-env
+              secret:
+                secretName: golden
+                items: [{ key: ENV_PRODUCTION, path: .env }]
+          nodeSelector:
+            kubernetes.io/os: linux
+          tolerations:
+            - effect: NoSchedule
+              key: node-role
+              operator: Equal
+              value: web
 ---
 # Source: chart/templates/ingress-reverb.yaml
 apiVersion: networking.k8s.io/v1

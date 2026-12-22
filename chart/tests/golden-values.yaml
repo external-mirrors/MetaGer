@@ -94,6 +94,15 @@ autoscaling:
   maxReplicas: 8
   targetCPUUtilizationPercentage: 85
 
+backup:
+  enabled: true
+  repository: ssh://backup@backup.example:23/./metager_db
+  history:
+    - public.logs
+    - public.logs_partitioned_2024_*
+  postgres:
+    tag: "golden"
+
 # Pin the subchart's generated password. Without this it mints a fresh
 # randAlphaNum on every render and the snapshot never matches itself. One
 # password, not the two the retired redis-sentinel chart used: this chart gives

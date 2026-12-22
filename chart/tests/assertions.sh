@@ -501,6 +501,42 @@ else
         "the grace period includes the hook, so Reverb would be SIGKILLed without draining"
 fi
 
+# ---------------------------------------------------------------------------
+# Only production backs up, and a finished table is never left out of both dumps.
+# ---------------------------------------------------------------------------
+#
+# Every environment that writes into the repository prunes in it as well, so a
+# review app with the backup on would mix its own near-empty database in with
+# production's archives.
+
+echo
+echo "Backup:"
+
+for environment in production development review; do
+    helm template "$RELEASE" . --namespace "$NAMESPACE" -f "../.gitlab/$environment.yaml" \
+        --set valkeyName=golden-valkey --set valkey.fullnameOverride=golden-valkey \
+        >"$WORK/$environment.yaml"
+    jobs="$(capture grep -c '^kind: CronJob$' "$WORK/$environment.yaml")"
+    want=0
+    [[ $environment == production ]] && want=1
+    if [[ $jobs -eq $want ]]; then
+        pass "$environment renders $want backup CronJob(s)"
+    else
+        fail "$environment renders $jobs CronJobs, expected $want" \
+            "only production may write into the backup repository"
+    fi
+done
+
+excluded="$(capture grep -oE -- "--exclude-table-data='[^']+'" "$WORK/production.yaml" | cut -d= -f2)"
+archived="$(capture grep -oE -- "--table='[^']+'" "$WORK/production.yaml" | cut -d= -f2)"
+
+if [[ -n "$excluded" && "$excluded" == "$archived" ]]; then
+    pass "every table left out of the nightly dump is in the history archive"
+else
+    fail "the nightly dump leaves out other tables than the history archive holds" \
+        "whatever is in neither is not backed up at all"
+fi
+
 echo
 if [[ $failures -eq 0 ]]; then
     echo "All chart assertions passed."

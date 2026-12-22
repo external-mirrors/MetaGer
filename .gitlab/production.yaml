@@ -140,3 +140,11 @@ env:
   # purpose: review apps are short-lived and would just add noise to project 36.
   SENTRY_LARAVEL_DSN: https://ada7fd926fac4b36b83c1292a95ec14f@errors.metager.de/36
   SENTRY_TRACES_SAMPLE_RATE: "0.01"
+
+backup:
+  enabled: true
+  repository: ssh://u211518-sub3@u211518-sub3.your-storagebox.de:23/./metager_db
+  # Query logs until the end of 2024. Everything since is in logs_partitioned_default.
+  history:
+    - public.logs
+    - public.logs_partitioned_2024_*

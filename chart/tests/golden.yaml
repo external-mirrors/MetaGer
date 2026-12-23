@@ -2472,8 +2472,6 @@ metadata:
           return 301 https://metager.org/en-GB$request_uri;
       } if ($host = "www.metager.co.uk") {
           return 301 https://metager.org/en-GB$request_uri;
-      } if ($host = "www.metager3.de") {
-          return 301 https://metager3.de$request_uri;
       }
     nginx.ingress.kubernetes.io/proxy-body-size: 30m
     nginx.ingress.kubernetes.io/proxy-buffer-size: 256k
@@ -2589,6 +2587,43 @@ spec:
             path:
               type: ReplacePrefixMatch
               replacePrefixMatch: /es-ES/
+---
+# Source: chart/templates/httproute-redirect.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: golden-metager3-de-redirect
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  parentRefs:
+    - name: shared-gateway
+      namespace: gateway-api
+      sectionName: metager3-de
+  hostnames:
+    - "metager3.de"
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /.well-known/assetlinks.json
+      backendRefs:
+        - name: golden
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            hostname: metager.de
+            statusCode: 301
 ---
 # Source: chart/templates/httproute.yaml
 apiVersion: gateway.networking.k8s.io/v1

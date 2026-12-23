@@ -188,7 +188,7 @@ superseded_by_a_newer_push() {
 branches() {
     cat >"$FIXTURE_DIR/branches.json" <<EOF
 [{"name": "master",       "commit": {"id": "$SHA_MASTER"}},
- {"name": "development",  "commit": {"id": "$(sha 99999)"}},
+ {"name": "feat/other",   "commit": {"id": "$(sha 99999)"}},
  {"name": "$PREFIX", "commit": {"id": "$1"}}]
 EOF
 }

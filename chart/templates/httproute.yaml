@@ -1,7 +1,7 @@
 {{- if .Values.gatewayAPI.enabled -}}
 {{/*
 Gateway API HTTPRoute for MetaGer's real content hosts (production's
-metager.de/metager.org, development's metager3.de, and each review app's
+metager.de/metager.org, and each review app's
 own <branch-slug>.review.metager.de). Alias/redirect-only hosts are handled
 by httproute-redirect.yaml instead.
 

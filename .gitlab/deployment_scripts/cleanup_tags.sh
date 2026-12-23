@@ -5,7 +5,7 @@
 # Runs in every pipeline. Two sweeps, because images accumulate two different
 # ways and only one of them is fixed by branches being deleted:
 #
-#   this ref     A long-lived branch — development, master, or a merge request
+#   this ref     A long-lived branch — master, or a merge request
 #                that goes through forty rounds of review — builds an fpm, an
 #                nginx, a node and a composer image on every single push. Nine
 #                deployed revisions are worth keeping so a rollback has

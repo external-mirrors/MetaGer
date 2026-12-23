@@ -97,9 +97,6 @@ ingress:
       if ($host = "www.metager.co.uk") {
           return 301 https://metager.org/en-GB$request_uri;
       }
-      if ($host = "www.metager3.de") {
-          return 301 https://metager3.de$request_uri;
-      }
 
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
@@ -121,7 +118,7 @@ ingress:
 # Gateway API sibling of `ingress` above, rendered by templates/httproute.yaml
 # and templates/httproute-redirect.yaml — migrating off ingress-nginx (EOL
 # 2026-03-31), see the updates repo's gateway-api-migration memory. Off by
-# default: enabled per-environment in .gitlab/{production,development,review}.yaml
+# default: enabled per-environment in .gitlab/{production,review}.yaml
 # once each is verified, alongside the still-live `ingress` block above (not a
 # replacement for it yet — HAProxy's SNI routing is the actual cutover switch).
 gatewayAPI:
@@ -141,13 +138,20 @@ gatewayAPI:
   # Alias hosts that 301 to a real content host, replicating the old
   # Ingress's configuration-snippet host-based redirects. toPathPrefix is
   # only set for the locale aliases (metager.es -> metager.org/es-ES etc.);
-  # omit it for a same-path redirect.
+  # omit it for a same-path redirect. servedPaths lists exact paths the app
+  # answers on the alias host itself instead of redirecting them. httpsOnly
+  # leaves the :80 listener alone, for a host whose upgrade to https is already
+  # handled outside this chart.
   redirects: []
   #  - host: www.metager.de
   #    toHost: metager.de
   #  - host: metager.es
   #    toHost: metager.org
-  #    toPathPrefix: /es-ES
+  #    toPathPrefix: /es-ES/
+  #  - host: metager3.de
+  #    toHost: metager.de
+  #    servedPaths: [/.well-known/assetlinks.json]
+  #    httpsOnly: true
 
 resources:
   requests:
@@ -191,7 +195,7 @@ affinity: {}
 env: {}
 
 # Nightly off-site backup of the database (templates/backup.yaml, docs/backup.md).
-# Off by default and on in .gitlab/production.yaml only: development and review apps
+# Off by default and on in .gitlab/production.yaml only: review apps
 # must never write into production's repository.
 backup:
   enabled: false
@@ -252,8 +256,8 @@ valkey:
   # PDB above (that only governs the Eviction API, not a node dying outright).
   # Preferred, same as the app Deployments (chart/templates/deployment.yaml
   # and friends), rather than required: this only bites where replicaCount > 1
-  # anyway (development and review run a single replica —
-  # .gitlab/development.yaml, .gitlab/review.yaml), so a hard requirement's
+  # anyway (review apps run a single replica —
+  # .gitlab/review.yaml), so a hard requirement's
   # only cost would ever land on production, and a scheduling failure there
   # trades a quorum risk for an availability one. Weighted above the app's own
   # 50 because losing 2 of 3 sentinel-quorum members is a full search outage,

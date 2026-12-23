@@ -13,7 +13,7 @@ ingress:
 
 # Gateway API parity for the still-live Ingress above -- see chart/values.yaml
 # for the full explanation. Testing here first: cheapest blast radius of the
-# three environments, and CI recreates a fresh review app end to end on every
+# two environments, and CI recreates a fresh review app end to end on every
 # push, so a bad template is caught by opening/updating a merge request rather
 # than by a production deploy. hosts[0] is set at deploy time
 # (update_deployment.sh --set gatewayAPI.hosts[0]), same as ingress.hosts[0].host.
@@ -34,8 +34,14 @@ env:
   REDIS_SESSION_CONNECTION: default
   SESSION_CONNECTION: default
 
-# One of everything, same as development.yaml: the chart defaults are sized for
-# production and a review app is a single-user throwaway deployment.
+# No SENTRY_LARAVEL_DSN above: only production errors are worth catching. A
+# single-replica Valkey has no sentinel quorum, so every drain of its node
+# produces a burst of connection errors that say nothing about production.
+
+# One of everything: the chart defaults are sized for production and a review app
+# is a single-user throwaway deployment, on the same cluster as production.
+# Reverb's REVERB_SCALING_ENABLED is inert with one instance; it stays on so the
+# same code path runs here.
 queue:
   replicaCount: 1
 
@@ -43,11 +49,15 @@ reverb:
   replicaCount: 1
 
 valkey:
+  # Still replication with Sentinel on: REDIS_HOST points at the `-master`
+  # Service, which the subchart only renders when Sentinel is enabled.
   replicaCount: 1
   sentinel:
+    # Has to move with replicaCount: the chart default of 2 can never be reached
+    # by a single node.
     quorum: 1
-  # See development.yaml: the base chart's minAvailable: 2 is sized for
-  # production and does not move with replicaCount, so a single pod can
-  # never satisfy it and a node drain hits an unclearable PDB.
+  # The base chart's minAvailable: 2 is sized for production and does not move
+  # with replicaCount, so a single pod can never satisfy it and a node drain
+  # hits an unclearable PDB (2026-09-08, worker5).
   pdb:
     enabled: false

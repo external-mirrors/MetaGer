@@ -4,7 +4,6 @@ return [
     'startseite' => 'MetaGer-Startseite',
     'impressum' => 'Impressum',
     'search-placeholder' => 'Suchbegriff(e) eingeben',
-    'metager3' => 'Sie befinden sich auf einer MetaGer Testversion.',
     'engines' => [
         'queried' => "Abgefragte Suchdienste",
         'disabled' => "Suchdienste zur Abfrage hinzufügen",

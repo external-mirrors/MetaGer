@@ -85,11 +85,6 @@
         <a href="#sidebarToggle">@lang('resultPage.skiplinks.navigation')</a>
         <div class="escape">@lang('resultPage.skiplinks.return')</div>
     </div>
-    @if (Request::getHttpHost() === 'metager3.de')
-        <div class="alert alert-info metager3-unstable-warning-resultpage">
-            {!! @trans('resultPage.metager3') !!}
-        </div>
-    @endif
     {{-- Ahead of the page, for the reason layouts/staticPages.blade.php gives:
          the source order is the tab order, and these are the top-right corner. --}}
     @include('parts.sidebar', ['id' => 'resultPageSideBar'])

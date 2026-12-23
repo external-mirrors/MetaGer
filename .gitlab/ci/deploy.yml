@@ -27,22 +27,6 @@
     - .gitlab/deployment_scripts/update_secret.sh
     - .gitlab/deployment_scripts/update_deployment.sh
 
-deploy_development:
-  extends:
-    - .deploy
-  tags:
-    - kubernetes
-  environment:
-    name: development
-    url: https://metager3.de
-    action: start
-  variables:
-    DEPLOYMENT_URL: "metager3.de"
-    DEPLOYMENT_HELM_VALUES: .gitlab/development.yaml
-    DEPLOYMENT_CHART_NAME: $CI_COMMIT_BRANCH
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "development"'
-
 deploy_production:
   extends:
     - .deploy
@@ -74,7 +58,7 @@ deploy_review:
     DEPLOYMENT_CHART_NAME: review-${CI_COMMIT_REF_SLUG}
     BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
   rules:
-    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "development"'
+    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master"'
       when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
@@ -104,6 +88,6 @@ stop_review:
     - .gitlab/deployment_scripts/delete_deployment.sh
   when: manual
   rules:
-    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "development"'
+    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master"'
       when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'

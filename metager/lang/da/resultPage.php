@@ -4,7 +4,6 @@ return [
     'startseite' => 'MetaGer startside',
     'impressum' => 'meddelelse om websted',
     'search-placeholder' => 'Din søgeforespørgsel...',
-    'metager3' => 'Du er i øjeblikket på en MetaGer-testversion.',
     'engines' => [
         'queried' => 'Forespurgte søgetjenester',
         'disabled' => 'Tilføj søgetjenester til forespørgslen',

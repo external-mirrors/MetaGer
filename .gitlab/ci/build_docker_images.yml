@@ -75,21 +75,9 @@ cleanup_registry_review:
     action: prepare
     auto_stop_in: 2 days
   rules:
-    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "development"'
+    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master"'
       when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-
-cleanup_registry_development:
-  extends:
-    - .cleanup_registry
-  environment:
-    name: development
-    url: https://metager3.de
-    action: prepare
-  rules:
-    - if: '$CI_COMMIT_BRANCH != "development"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "development"'
 
 cleanup_registry_production:
   extends:

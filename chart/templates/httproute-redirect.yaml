@@ -2,8 +2,9 @@
 {{/*
 Gateway API HTTPRoute for MetaGer's alias/redirect-only hosts (the old
 Ingress's configuration-snippet `if ($host = ...) { return 301 ...; }`
-block) — www.metager.de, the metager2.de variants, and the four
-locale-alias domains that 301 to a path under metager.org. Only used in
+block) — www.metager.de, the metager2.de variants, the retired staging host
+metager3.de, and the four locale-alias domains that 301 to a path under
+metager.org. Only used in
 production; .gitlab/production.yaml is the only values file that sets
 gatewayAPI.redirects.
 
@@ -42,6 +43,10 @@ in gateway-api/manifests/routes/http-redirects.yaml, since every toHost
 here -- metager.de/metager.org -- is covered by it) instead of a bare
 protocol upgrade first-hop -- an acceptable trade for not 404ing every
 HTTPS visit to these hosts.
+
+A redirect with `httpsOnly` attaches to its HTTPS listener alone, and one with
+`servedPaths` hands those exact paths to the app instead: an Exact match takes
+precedence over the "/" prefix the redirect matches on.
 */}}
 {{- $fullName := include "chart.fullname" . -}}
 {{- $root := . -}}
@@ -59,12 +64,25 @@ spec:
     - name: {{ $root.Values.gatewayAPI.gatewayName }}
       namespace: {{ $root.Values.gatewayAPI.gatewayNamespace }}
       sectionName: {{ $sectionName }}
+{{- if not .httpsOnly }}
     - name: {{ $root.Values.gatewayAPI.gatewayName }}
       namespace: {{ $root.Values.gatewayAPI.gatewayNamespace }}
       sectionName: http
+{{- end }}
   hostnames:
     - {{ .host | quote }}
   rules:
+{{- with .servedPaths }}
+    - matches:
+{{- range . }}
+        - path:
+            type: Exact
+            value: {{ . }}
+{{- end }}
+      backendRefs:
+        - name: {{ $fullName }}
+          port: {{ $root.Values.service.port }}
+{{- end }}
     - matches:
         - path:
             type: PathPrefix

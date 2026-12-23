@@ -53,6 +53,11 @@ gatewayAPI:
     - host: metager.es
       toHost: metager.org
       toPathPrefix: /es-ES/
+    - host: metager3.de
+      toHost: metager.de
+      servedPaths:
+        - /.well-known/assetlinks.json
+      httpsOnly: true
 
 env:
   MATOMO_ENABLED: "true"

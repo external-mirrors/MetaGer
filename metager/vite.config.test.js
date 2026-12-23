@@ -35,8 +35,8 @@ describe("source maps", () => {
         expect(config.build.sourcemap).toBe(false);
     });
 
-    it("ship on the review and development deployments", async () => {
-        // .gitlab-ci.yml gives review environments and metager3.de this value.
+    it("ship on the review deployments", async () => {
+        // .gitlab-ci.yml gives review environments this value.
         const config = await loadConfig("development");
 
         expect(config.build.sourcemap).toBe(true);

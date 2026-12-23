@@ -512,7 +512,7 @@ fi
 echo
 echo "Backup:"
 
-for environment in production development review; do
+for environment in production review; do
     helm template "$RELEASE" . --namespace "$NAMESPACE" -f "../.gitlab/$environment.yaml" \
         --set valkeyName=golden-valkey --set valkey.fullnameOverride=golden-valkey \
         >"$WORK/$environment.yaml"
@@ -535,6 +535,35 @@ if [[ -n "$excluded" && "$excluded" == "$archived" ]]; then
 else
     fail "the nightly dump leaves out other tables than the history archive holds" \
         "whatever is in neither is not backed up at all"
+fi
+
+# ---------------------------------------------------------------------------
+# metager3.de redirects, except for the file Android asks it for.
+# ---------------------------------------------------------------------------
+#
+# The app's debug builds hand a key back through an App Link on metager3.de,
+# which Android only honours if /.well-known/assetlinks.json there answers 200;
+# it follows no redirect. Read from the real production values, since that is
+# where the exception is configured.
+
+echo
+echo "metager3.de redirects but still serves its App Link statement:"
+
+metager3_route="$(render -f ../.gitlab/production.yaml | capture awk 'BEGIN { RS = "\n---\n" }
+    /\nkind: HTTPRoute\n/ && /\n    - "metager3.de"\n/ { print }')"
+
+if grep -A3 'requestRedirect:' <<<"$metager3_route" | grep -qE 'hostname: metager\.de$'; then
+    pass "metager3.de redirects to metager.de"
+else
+    fail "metager3.de does not redirect to metager.de"
+fi
+
+if grep -A4 'type: Exact' <<<"$metager3_route" | tr -d '\n' |
+    grep -qE 'value: /\.well-known/assetlinks\.json +backendRefs:'; then
+    pass "/.well-known/assetlinks.json is answered by the app"
+else
+    fail "/.well-known/assetlinks.json is redirected along with the rest" \
+        "Android would stop verifying the App Links of the app's debug builds"
 fi
 
 echo

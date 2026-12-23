@@ -4,7 +4,6 @@ return [
     'startseite' => 'MetaGerin aloitussivu',
     'impressum' => 'sivuston ilmoitus',
     'search-placeholder' => 'Hakukyselysi...',
-    'metager3' => 'Olet tällä hetkellä MetaGerin testiversiossa.',
     'engines' => [
         'queried' => 'Haetut hakupalvelut',
         'disabled' => 'Hakupalvelujen lisääminen kyselyyn',

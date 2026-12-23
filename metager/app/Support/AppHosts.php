@@ -37,8 +37,16 @@ final class AppHosts
     public const CANONICAL = [
         "metager.de",
         "metager.org",
-        "metager3.de",
+        self::DEBUG_APP_LINKS,
     ];
+
+    /**
+     * The former staging host. It redirects to metager.de at the gateway, apart
+     * from `/.well-known/assetlinks.json`: there, and on no other production
+     * host, the app's publicly known debug certificate is vouched for
+     * (routes/web.php).
+     */
+    public const DEBUG_APP_LINKS = "metager3.de";
 
     /**
      * Both onion services: the v3 address in use and the retired v2 one, which

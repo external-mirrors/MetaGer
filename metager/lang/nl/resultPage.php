@@ -1,6 +1,5 @@
 <?php
 return [
-    'metager3' => 'Je bevindt je momenteel op een testversie van MetaGer.',
     'engines' => [
         'queried' => 'Gezochte zoekservices',
         'disabled' => 'Zoekservices toevoegen aan de query',

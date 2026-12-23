@@ -42,6 +42,6 @@ zögere bitte nicht eine [Nachricht zu schreiben](https://metager.de/kontakt).
 
 Der MetaGer-eigene Code, sofern nicht anders anders angegeben, steht unter der [AGPL-Lizenz Version 3](https://www.gnu.org/licenses/agpl-3.0).
 
-Eine Liste der Projekte, auf denen MetaGer basiert, und deren Lizenzen sind in der Datei [LICENSE](https://gitlab.metager.de/open-source/MetaGer/blob/development/LICENSE) zu finden.   
+Eine Liste der Projekte, auf denen MetaGer basiert, und deren Lizenzen sind in der Datei [LICENSE](https://gitlab.metager.de/open-source/MetaGer/blob/master/LICENSE) zu finden.   
 
 

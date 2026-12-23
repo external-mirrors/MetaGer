@@ -12,7 +12,6 @@ return [
     'startseite' => 'Pàgina d\'inici de MetaGer',
     'impressum' => 'avís legal',
     'search-placeholder' => 'La vostra consulta...',
-    'metager3' => 'Actualment sou en una versió de prova de MetaGer.',
     'engines' => [
         'queried' => 'Serveis de cerca consultats',
         'disabled' => 'Afegeix serveis de cerca a la consulta',

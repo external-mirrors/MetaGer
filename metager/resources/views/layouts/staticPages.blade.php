@@ -77,11 +77,6 @@
 </head>
 
 <body>
-	@if(Request::getHttpHost() === "metager3.de")
-		<div class="alert alert-info metager3-unstable-warning-static-pages">
-			{!! @trans('resultPage.metager3') !!}
-		</div>
-	@endif
 	{{-- Skip links first, then the menu and the account pill, then the page.
 
 	     The source order is the tab order, and the menu and the pill are the

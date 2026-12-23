@@ -9,7 +9,6 @@ return [
     'startseite' => 'Page d\'accueil MetaGer',
     'impressum' => 'avis de site',
     'search-placeholder' => 'Votre recherche...',
-    'metager3' => 'Vous êtes actuellement sur une version test de MetaGer.',
     'skiplinks' => [
         'heading' => 'Accéder rapidement au contenu',
         'results' => 'Sauter aux résultats de la recherche',

@@ -64,8 +64,8 @@ ingress:
         - www.metager.co.uk
       secretName: production-tls
 
-# Gateway API parity, verified via review apps (MR !2491) and development
-# (metager3.de, live 2026-09-15) first -- see chart/values.yaml. Only
+# Gateway API parity, verified via review apps first (MR !2491) -- see
+# chart/values.yaml. Only
 # metager.de and metager.org serve real content; every other host here
 # 301s to one of those two (see redirects below), replicating the
 # ingress.annotations configuration-snippet's `if ($host = ...)` block
@@ -104,6 +104,16 @@ gatewayAPI:
     - host: www.metager.co.uk
       toHost: metager.org
       toPathPrefix: /en-GB/
+    # The former staging host. One file on it stays reachable: Android accepts no
+    # redirect when it verifies the App Links of the app's debug builds, and only
+    # metager3.de may vouch for their certificate (metager/routes/web.php).
+    - host: metager3.de
+      toHost: metager.de
+      servedPaths:
+        - /.well-known/assetlinks.json
+      # The shared Gateway already upgrades http://metager3.de itself
+      # (updates/gateway-api/manifests/routes/http-redirects.yaml).
+      httpsOnly: true
 
 autoscaling:
   minReplicas: 2

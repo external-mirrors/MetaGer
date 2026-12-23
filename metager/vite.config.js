@@ -47,9 +47,9 @@ const underTest = Boolean(process.env.VITEST);
  *
  * The polarity is deliberate: production has to *opt out*, and it does so with
  * the same variable that already marks it as production everywhere else.
- * .gitlab-ci.yml sets APP_ENV=production only on master; review environments and
- * metager3.de run as development, so they get maps without anyone remembering to
- * ask. A bare `npm run build` on a laptop is not a deployment and gets them too.
+ * .gitlab-ci.yml sets APP_ENV=production only on master; review environments
+ * run as development, so they get maps without anyone remembering to ask. A bare
+ * `npm run build` on a laptop is not a deployment and gets them too.
  *
  * Only `build.sourcemap` is keyed off this — not Vite's mode. A review
  * deployment exists to behave like production, and switching mode would also

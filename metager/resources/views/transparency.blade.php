@@ -8,7 +8,7 @@
 	<h1 class="page-title">{{ trans('transparency.head.1') }}</h1>
 	<div class="card">
 		<h2>{{ trans('transparency.head.2') }}</h2>
-		<p>{!! trans('transparency.text.1', ["sourcecode" => "https://gitlab.metager.de/open-source/MetaGer", "license" => "https://gitlab.metager.de/open-source/MetaGer/-/blob/development/LICENSE", "sumalink" => "https://suma-ev.de"]) !!}</p>
+		<p>{!! trans('transparency.text.1', ["sourcecode" => "https://gitlab.metager.de/open-source/MetaGer", "license" => "https://gitlab.metager.de/open-source/MetaGer/-/blob/master/LICENSE", "sumalink" => "https://suma-ev.de"]) !!}</p>
 	</div>
 	<div class="card">
 		<h2>{{ trans('transparency.head.3') }}</h2>

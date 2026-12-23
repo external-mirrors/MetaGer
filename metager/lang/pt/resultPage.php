@@ -13,7 +13,6 @@ return [
         'disabled' => 'Adicionar serviços de pesquisa à consulta',
         'payment_required' => 'Serviços de pesquisa disponíveis com <a href=\':link\'>MetaGer key</a>',
     ],
-    'metager3' => 'Está atualmente a utilizar uma versão de teste do MetaGer.',
     'impressum' => 'aviso de sítio',
     'opensearch' => 'MetaGer: pesquisa e localização seguras, proteção da privacidade',
     'startseite' => 'Página inicial do MetaGer',

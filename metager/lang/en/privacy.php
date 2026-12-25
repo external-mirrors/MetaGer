@@ -117,6 +117,7 @@ return [
             'description' => 'Your IP address is removed before it is ever transmitted to GlitchTip and never reaches the system. We do not associate error reports with any individual or user account – not even for logged-in users. We also do not collect passwords, payment details, or the content of any forms or messages you submit through our services.',
         ],
         'extension' => 'The MetaGer web extension reports errors the same way. In Firefox you can switch this off in the add-on\'s permissions; the extension never sends search terms or your key.',
+        'app' => 'After a crash, the MetaGer Maps app sends an error report only if you agree (Art. 6 (1) (a) GDPR), if you like for all future ones too. You can withdraw this at any time in the app\'s menu. The report contains the error description with a stack trace, the time, the app version, the Android version and the device model, but never your position, your searches or your routes.',
         'retention' => 'We store error reports for 30 days; they are then automatically deleted.',
         'base' => 'The legal basis for this processing is our legitimate interest in operating our services reliably and securely (Art. 6 (1) (f) GDPR).',
     ],

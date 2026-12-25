@@ -196,6 +196,7 @@
             <h2>@lang('privacy.monitoring.not_collected.title')</h2>
             <div>@lang('privacy.monitoring.not_collected.description')</div>
             <div>@lang('privacy.monitoring.extension')</div>
+            <div>@lang('privacy.monitoring.app')</div>
             <div>@lang('privacy.monitoring.retention')</div>
             <div>@lang('privacy.monitoring.base')</div>
         </div>
@@ -331,6 +332,6 @@
         <div class="section">
             <h1>@lang('privacy.changes.title')</h1>
             <div>@lang('privacy.changes.description')</div>
-            <div>@lang('privacy.changes.date', ['date' => '2026-11-25'])</div>
+            <div>@lang('privacy.changes.date', ['date' => '2026-12-25'])</div>
         </div>
 @endsection

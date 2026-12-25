@@ -33,11 +33,12 @@ class PrivacyMonitoringTranslationsTest extends TestCase
         $this->assertSame([], $problems);
     }
 
-    public function testTheExtensionSentenceIsRendered(): void
+    public function testTheExtensionAndAppSentencesAreRendered(): void
     {
         $view = file_get_contents(dirname(__DIR__, 2) . "/resources/views/privacy.blade.php");
 
         $this->assertStringContainsString("@lang('privacy.monitoring.extension')", $view);
+        $this->assertStringContainsString("@lang('privacy.monitoring.app')", $view);
     }
 
     /** @return array<string, mixed> */

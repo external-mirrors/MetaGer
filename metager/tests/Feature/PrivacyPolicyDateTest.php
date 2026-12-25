@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
  */
 class PrivacyPolicyDateTest extends TestCase
 {
-    private const DATE = "2026-11-25";
-    private const FINGERPRINT = "0f15aef21053b5823bf4a6ddc5335b27d340fe2323c859cccbd01e8f3335049d";
+    private const DATE = "2026-12-25";
+    private const FINGERPRINT = "4ce2bec8e641915f3d2a5c459931896228a4ecba28b1117784a16aaeef7b9c1a";
 
     private const DATE_PATTERN = "/@lang\('privacy\.changes\.date', \['date' => '([0-9-]+)'\]\)/";
 

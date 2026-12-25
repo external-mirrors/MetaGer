@@ -116,6 +116,7 @@ return [
             'description' => 'Ihre IP-Adresse wird bereits vor der Übermittlung an GlitchTip entfernt und erreicht das System zu keinem Zeitpunkt. Wir ordnen Fehlerberichte keiner Person oder keinem Nutzerkonto zu – auch nicht bei angemeldeten Nutzern. Ebenfalls nicht erfasst werden Passwörter, Zahlungsdaten oder die Inhalte von Formularen und Nachrichten, die Sie über unsere Dienste übermitteln.',
         ],
         'extension' => 'Die MetaGer-Web-Erweiterung meldet Fehler auf dieselbe Weise. In Firefox können Sie das in den Berechtigungen des Add-ons abschalten; Suchbegriffe oder Ihren Schlüssel sendet die Erweiterung nie.',
+        'app' => 'Die App MetaGer Maps sendet nach einem Absturz nur dann einen Fehlerbericht, wenn Sie zustimmen (Art. 6 Abs. 1 lit. a DSGVO), auf Wunsch auch dauerhaft. Das können Sie im Menü der App jederzeit widerrufen. Der Bericht enthält die Fehlerbeschreibung mit Stacktrace, den Zeitpunkt, die App-Version, die Android-Version und das Gerätemodell, nie aber Ihre Position, Ihre Suchen oder Ihre Routen.',
         'retention' => 'Fehlerberichte speichern wir für 30 Tage; anschließend werden sie automatisch gelöscht.',
         'base' => 'Rechtsgrundlage für diese Verarbeitung ist unser berechtigtes Interesse an einem zuverlässigen und sicheren Betrieb unserer Dienste (Art. 6 Abs. 1 lit. f DSGVO).',
     ],

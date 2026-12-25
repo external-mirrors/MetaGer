@@ -225,6 +225,7 @@ return [
             'description' => 'Il tuo indirizzo IP viene rimosso prima ancora di essere trasmesso a GlitchTip e non raggiunge mai il sistema. Non associamo le segnalazioni di errore a nessuna persona fisica né a nessun account utente, nemmeno nel caso di utenti che hanno effettuato l\'accesso. Inoltre, non raccogliamo password, dati di pagamento né il contenuto di eventuali moduli o messaggi inviati tramite i nostri servizi.',
         ],
         'extension' => 'L\'estensione web di MetaGer segnala gli errori allo stesso modo. In Firefox puoi disattivarlo nei permessi del componente aggiuntivo; l\'estensione non invia mai termini di ricerca né la tua chiave.',
+        'app' => 'Dopo un arresto anomalo, l\'app MetaGer Maps invia un rapporto di errore solo se dai il tuo consenso (art. 6, par. 1, lett. a del GDPR), se vuoi anche per tutti quelli futuri. Puoi revocarlo in qualsiasi momento nel menu dell\'app. Il rapporto contiene la descrizione dell\'errore con lo stack trace, il momento, la versione dell\'app, la versione di Android e il modello del dispositivo, ma mai la tua posizione, le tue ricerche o i tuoi percorsi.',
         'retention' => 'Conserviamo i rapporti sugli errori per 30 giorni; successivamente vengono eliminati automaticamente.',
         'base' => 'La base giuridica di tale trattamento è il nostro legittimo interesse a garantire un funzionamento affidabile e sicuro dei nostri servizi (art. 6, comma 1, lettera f) del GDPR).',
     ],

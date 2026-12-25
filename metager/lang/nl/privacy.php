@@ -225,6 +225,7 @@ return [
             'description' => 'Je IP-adres wordt verwijderd voordat het naar GlitchTip wordt verzonden en komt dus nooit in het systeem terecht. We koppelen foutrapporten niet aan een specifieke persoon of gebruikersaccount – zelfs niet voor ingelogde gebruikers. Ook verzamelen we geen wachtwoorden, betalingsgegevens of de inhoud van formulieren of berichten die je via onze diensten verstuurt.',
         ],
         'extension' => 'De MetaGer-webextensie meldt fouten op dezelfde manier. In Firefox kunt u dit uitschakelen in de machtigingen van de add-on; de extensie verstuurt nooit zoektermen of uw sleutel.',
+        'app' => 'Na een crash verstuurt de app MetaGer Maps alleen een foutrapport als u daarmee instemt (art. 6 lid 1 onder a AVG), desgewenst ook voor alle toekomstige. U kunt dit op elk moment intrekken in het menu van de app. Het rapport bevat de foutbeschrijving met stacktrace, het tijdstip, de appversie, de Android-versie en het apparaatmodel, maar nooit uw positie, uw zoekopdrachten of uw routes.',
         'retention' => 'We bewaren foutrapporten 30 dagen; daarna worden ze automatisch verwijderd.',
         'base' => 'De rechtsgrondslag voor deze verwerking is ons gerechtvaardigd belang bij het betrouwbaar en veilig aanbieden van onze diensten (art. 6, lid 1, onder f), AVG).',
     ],

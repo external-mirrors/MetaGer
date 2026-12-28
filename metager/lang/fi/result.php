@@ -39,6 +39,7 @@ return [
         'download' => 'Lataa kuva',
         'copyright' => 'Kuvat voivat olla tekijänoikeudellisesti suojattuja.',
         'proxy' => 'Avaa sivu nimettömästi',
+        'close' => 'Sulje',
     ],
     'more-news' => 'lisää',
     'alt' => [

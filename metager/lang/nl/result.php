@@ -39,6 +39,7 @@ return [
         'download' => 'Afbeelding downloaden',
         'copyright' => 'Afbeeldingen kunnen auteursrechtelijk beschermd zijn.',
         'proxy' => 'Pagina anoniem openen',
+        'close' => 'Sluiten',
     ],
     'more-news' => 'meer',
     'alt' => [

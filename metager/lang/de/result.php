@@ -40,6 +40,7 @@ return [
         'download' => 'Bild herunterladen',
         'copyright' => 'Bilder können urheberrechtlich geschützt sein.',
         'proxy' => 'Seite anonym öffnen',
+        'close' => 'Schließen',
     ],
     'quicktips' => [
         'heading' => 'Quicktips',

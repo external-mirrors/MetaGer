@@ -60,7 +60,7 @@
                     @endif
                 </div>
                 <div class="copyright">@lang('result.image.copyright')</div>
-                <button form="details" type="reset" class="btn btn-default">Schließen</button>
+                <button form="details" type="reset" class="btn btn-default">@lang('result.image.close')</button>
             </div>
         </div>
     @endfor

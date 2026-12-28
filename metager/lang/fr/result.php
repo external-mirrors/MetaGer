@@ -39,6 +39,7 @@ return [
         'download' => 'Télécharger l\'image',
         'copyright' => 'Les images peuvent être protégées par des droits d\'auteur.',
         'proxy' => 'Ouvrir la page de manière anonyme',
+        'close' => 'Fermer',
     ],
     'more-news' => 'plus',
     'alt' => [

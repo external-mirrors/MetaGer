@@ -40,6 +40,7 @@ return [
         'download' => 'Download Image',
         'copyright' => 'Images may be copyrighted.',
         'proxy' => 'Open page anonymously',
+        'close' => 'Close',
     ],
     'quicktips' => [
         'heading' => 'Quicktips',

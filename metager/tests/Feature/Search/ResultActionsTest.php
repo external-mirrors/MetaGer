@@ -5,6 +5,7 @@ namespace Tests\Feature\Search;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\FakesSearchEngines;
 use Tests\TestCase;
 
@@ -27,12 +28,12 @@ class ResultActionsTest extends TestCase
         parent::tearDown();
     }
 
-    private function page(string $query, array $engines, array $headers = []): DOMXPath
+    private function page(string $query, array $engines, array $headers = [], string $locale = "de-DE"): DOMXPath
     {
         $this->actingAsSearchUser();
         $this->fakeEngineResponses($engines);
 
-        $response = $this->withHeaders($headers)->get("/de-DE/meta/meta.ger3?" . $query);
+        $response = $this->withHeaders($headers)->get("/{$locale}/meta/meta.ger3?" . $query);
         $response->assertOk();
 
         $document = new DOMDocument();
@@ -190,6 +191,33 @@ class ResultActionsTest extends TestCase
             $this->assertSame("noopener", $download->getAttribute("rel"));
         }
         $this->assertSame(0, $page->query("//div[" . self::hasClass("image-details") . "]//a[" . self::hasClass("btn") . "]")->length);
+    }
+
+    /**
+     * The button that closes the image details was hardcoded as "Schließen",
+     * whatever language the page was in.
+     */
+    #[DataProvider("closeLabels")]
+    public function testTheImageDetailsAreClosedInThePagesLanguage(string $locale, string $label): void
+    {
+        $page = $this->page("eingabe=kaffee&focus=bilder", [
+            "brave_images" => $this->engineFixture("brave-images.json"),
+            "serper_images" => "no-result",
+        ], locale: $locale);
+
+        $buttons = iterator_to_array($page->query("//div[" . self::hasClass("image-details") . "]//button[@type='reset']"));
+        $this->assertNotEmpty($buttons);
+        foreach ($buttons as $button) {
+            $this->assertSame($label, trim($button->textContent));
+        }
+    }
+
+    public static function closeLabels(): array
+    {
+        return [
+            "German" => ["de-DE", "Schließen"],
+            "English" => ["en-GB", "Close"],
+        ];
     }
 
     /**

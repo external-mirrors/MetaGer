@@ -39,6 +39,7 @@ return [
         'download' => 'Ladda ner bild',
         'copyright' => 'Bilderna kan vara upphovsrättsskyddade.',
         'proxy' => 'Öppna sidan anonymt',
+        'close' => 'Stäng',
     ],
     'more-news' => 'mer',
     'alt' => [

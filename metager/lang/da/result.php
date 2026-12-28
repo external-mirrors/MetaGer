@@ -39,6 +39,7 @@ return [
         'download' => 'Download billede',
         'copyright' => 'Billeder kan være ophavsretligt beskyttet.',
         'proxy' => 'Åbn siden anonymt',
+        'close' => 'Luk',
     ],
     'more-news' => 'mere',
     'alt' => [

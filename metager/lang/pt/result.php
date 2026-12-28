@@ -34,6 +34,7 @@ return [
         'copyright' => 'As imagens podem estar protegidas por direitos de autor.',
         'download' => 'Descarregar imagem',
         'proxy' => 'Abrir a página de forma anónima',
+        'close' => 'Fechar',
     ],
     'videos' => 'Vídeos',
     'scroll-back' => 'Recuar',

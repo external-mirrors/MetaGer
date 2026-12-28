@@ -40,6 +40,7 @@ return [
         'download' => 'Baixa la imatge',
         'copyright' => 'Les imatges poden estar subjectes a drets d\'autor.',
         'proxy' => 'Obre la pàgina anònimament',
+        'close' => 'Tanca',
     ],
     'quicktips' => [
         'heading' => 'Quicktips',

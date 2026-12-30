@@ -56,8 +56,8 @@ RUN docker-php-ext-install zip gd pcntl pdo_mysql pdo_pgsql intl
 # falls back to the same tag on GitHub when pecl.php.net is down — and it has
 # been, for hours, answering 500 and 504 for some packages while serving
 # others. `pecl install a b c` also exits 0 as long as one package installs, so
-# a partial install used to be committed as a layer, cached on CI's shared,
-# long-lived dind daemon, and reused by every retry. installextension fails
+# a partial install used to be committed as a layer, kept in CI's
+# layer cache, and reused by every retry. installextension fails
 # unless the .so is there, so that cannot happen. Every version is pinned
 # because the fallback needs a tag to fetch.
 ADD build/fpm/installextension.sh /usr/bin/installextension

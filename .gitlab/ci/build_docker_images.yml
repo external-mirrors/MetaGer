@@ -1,41 +1,32 @@
 fpm:
+  extends: .buildkit
   stage: build_docker_images
-  image: $BUILD_DOCKER_IMAGE
   needs:
     - composer
     - npm
-  tags:
-    - kubernetes
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
     # We need the vendor files in our final image. Make sure to not ignore the folder
     - echo '!metager/vendor' >> .dockerignore
-  script:
-    - docker build --network=host
-      --target=production
-      -f build/fpm/Dockerfile
-      -t ${CI_REGISTRY_IMAGE}/$DOCKER_FPM_IMAGE_NAME:$DOCKER_FPM_IMAGE_TAG .
-    - docker push ${CI_REGISTRY_IMAGE}/$DOCKER_FPM_IMAGE_NAME:$DOCKER_FPM_IMAGE_TAG
-  after_script:
-    - docker logout $CI_REGISTRY
+    - buildctl-daemonless.sh build
+      --frontend dockerfile.v0
+      --local context=.
+      --local dockerfile=build/fpm
+      --opt target=production
+      --import-cache type=registry,ref=$FPM_CACHE_IMAGE
+      --output type=image,name=$CI_REGISTRY_IMAGE/$DOCKER_FPM_IMAGE_NAME:$DOCKER_FPM_IMAGE_TAG,push=true
 
 nginx:
+  extends: .buildkit
   stage: build_docker_images
-  image: $BUILD_DOCKER_IMAGE
   needs:
     - npm
-  tags:
-    - kubernetes
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker build --network=host
-      --target=production
-      -f build/nginx/Dockerfile
-      -t ${CI_REGISTRY_IMAGE}/$DOCKER_NGINX_IMAGE_NAME:$DOCKER_NGINX_IMAGE_TAG .
-    - docker push ${CI_REGISTRY_IMAGE}/$DOCKER_NGINX_IMAGE_NAME:$DOCKER_NGINX_IMAGE_TAG
-  after_script:
-    - docker logout $CI_REGISTRY
+    - buildctl-daemonless.sh build
+      --frontend dockerfile.v0
+      --local context=.
+      --local dockerfile=build/nginx
+      --opt target=production
+      --output type=image,name=$CI_REGISTRY_IMAGE/$DOCKER_NGINX_IMAGE_NAME:$DOCKER_NGINX_IMAGE_TAG,push=true
 
 # Keeps the registry from growing without bound. See cleanup_tags.sh for the
 # policy; the short version is that a long-lived branch builds four images per

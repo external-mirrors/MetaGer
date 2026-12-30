@@ -1,31 +1,27 @@
+# Compiling the PHP extensions is the slow part of the fpm image, so this job
+# keeps its layers and the fpm job starts from them.
 composer_image:
+  extends: .buildkit
   stage: build_dependency_images
-  image: $BUILD_DOCKER_IMAGE
-  tags:
-    - kubernetes
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker build --network=host
-      --target=composer
-      -f build/fpm/Dockerfile
-      -t ${CI_REGISTRY_IMAGE}/$DOCKER_FPM_IMAGE_NAME:$DOCKER_COMPOSER_IMAGE_TAG .
-    - docker push ${CI_REGISTRY_IMAGE}/$DOCKER_FPM_IMAGE_NAME:$DOCKER_COMPOSER_IMAGE_TAG
-  after_script:
-    - docker logout $CI_REGISTRY
+    - buildctl-daemonless.sh build
+      --frontend dockerfile.v0
+      --local context=.
+      --local dockerfile=build/fpm
+      --opt target=composer
+      --import-cache type=registry,ref=$FPM_CACHE_IMAGE
+      --export-cache type=registry,ref=$FPM_CACHE_IMAGE
+      --output type=image,name=$CI_REGISTRY_IMAGE/$DOCKER_FPM_IMAGE_NAME:$DOCKER_COMPOSER_IMAGE_TAG,push=true
 
 node_image:
+  extends: .buildkit
   stage: build_dependency_images
-  image: $BUILD_DOCKER_IMAGE
-  tags:
-    - kubernetes
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker build --network=host
-      --target=production
-      -f build/node/Dockerfile
-      -t ${CI_REGISTRY_IMAGE}/$DOCKER_NODE_IMAGE_NAME:$DOCKER_NODE_IMAGE_TAG .
-    - docker push ${CI_REGISTRY_IMAGE}/$DOCKER_NODE_IMAGE_NAME:$DOCKER_NODE_IMAGE_TAG
-  after_script:
-    - docker logout $CI_REGISTRY
+    - buildctl-daemonless.sh build
+      --frontend dockerfile.v0
+      --local context=.
+      --local dockerfile=build/node
+      --opt target=production
+      --import-cache type=registry,ref=$NODE_CACHE_IMAGE
+      --export-cache type=registry,ref=$NODE_CACHE_IMAGE
+      --output type=image,name=$CI_REGISTRY_IMAGE/$DOCKER_NODE_IMAGE_NAME:$DOCKER_NODE_IMAGE_TAG,push=true

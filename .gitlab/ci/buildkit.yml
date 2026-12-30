@@ -1,0 +1,22 @@
+# What every image build shares: rootless BuildKit inside the job's own
+# unprivileged pod. The runner tagged image-build accepts no other image, see
+# runner-builds.yaml in deployments/gitlab.
+#
+# Nothing is left on a builder between jobs. Layers worth keeping go to the
+# registry instead, into a repository of their own (`cache`), which
+# cleanup_tags.sh does not sweep. Each cache is one tag, shared by all branches
+# and overwritten by each.
+.buildkit:
+  image:
+    name: $BUILDKIT_IMAGE
+    entrypoint: [""]
+  tags:
+    - image-build
+  variables:
+    # The pod may not create the nested process sandbox; it is the sandbox.
+    BUILDKITD_FLAGS: --oci-worker-no-process-sandbox
+    FPM_CACHE_IMAGE: $CI_REGISTRY_IMAGE/cache:fpm
+    NODE_CACHE_IMAGE: $CI_REGISTRY_IMAGE/cache:node
+  before_script:
+    - mkdir -p ~/.docker
+    - printf '{"auths":{"%s":{"username":"%s","password":"%s"}}}' "$CI_REGISTRY" "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" > ~/.docker/config.json

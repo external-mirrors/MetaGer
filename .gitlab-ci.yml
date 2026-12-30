@@ -9,8 +9,7 @@ default:
   # work but never a helm upgrade that has already started.
   interruptible: true
 variables:
-  DOCKER_HOST: "tcp://docker-dind.gitlab-suma:2375"
-  BUILD_DOCKER_IMAGE: docker:29.10.2
+  BUILDKIT_IMAGE: moby/buildkit:v0.35.2-rootless
   DEPLOY_KUBERNETES_IMAGE: alpine/k8s:1.37.4
   DOCKER_FPM_IMAGE_NAME: fpm
   DOCKER_NGINX_IMAGE_NAME: nginx
@@ -54,6 +53,7 @@ include:
   - local: /.gitlab/ci/deployment_scripts.yml
   - local: /.gitlab/ci/entrypoint_scripts.yml
   - local: /.gitlab/ci/nginx.yml
+  - local: /.gitlab/ci/buildkit.yml
   - local: /.gitlab/ci/build_dependency_images.yml
   - local: /.gitlab/ci/build_dependencies.yml
   - local: /.gitlab/ci/build_docker_images.yml

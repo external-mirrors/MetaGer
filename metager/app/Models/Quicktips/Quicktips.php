@@ -15,7 +15,9 @@ class Quicktips
 {
     use DispatchesJobs;
 
-    private $quicktipUrl = "/1.1/quicktips.xml";
+    /** The one server for every environment: there is no development copy of it. */
+    const SERVER = "https://quicktips.metager.de/1.1";
+    private $quicktipUrl = self::SERVER . "/quicktips.xml";
     const QUICKTIP_NAME = "quicktips";
     const CACHE_DURATION = 60;
 
@@ -28,11 +30,6 @@ class Quicktips
 
     public function __construct($search, $locale, $max_time, $enableQuotes = true)
     {
-        if (\App::environment() === "production") {
-            $this->quicktipUrl = "https://quicktips.metager.de" . $this->quicktipUrl;
-        } else {
-            $this->quicktipUrl = "https://dev.quicktips.metager.de" . $this->quicktipUrl;
-        }
         $this->enableQuotes = $enableQuotes;
         $this->tips = App::make(App\SearchSettings::class)->tips;
         $this->startTime = microtime(true);

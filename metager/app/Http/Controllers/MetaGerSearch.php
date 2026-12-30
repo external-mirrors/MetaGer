@@ -18,7 +18,6 @@ use Auth;
 use Blade;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
@@ -515,12 +514,7 @@ class MetaGerSearch extends Controller
 
     public function tips(Request $request)
     {
-        $tipserver = '';
-        if (App::environment() === "development") {
-            $tipserver = "https://dev.quicktips.metager.de/1.1/tips.xml";
-        } else {
-            $tipserver = "https://quicktips.metager.de/1.1/tips.xml";
-        }
+        $tipserver = Quicktips::SERVER . "/tips.xml";
         if (Localization::getLanguage() == "en") {
             $tipserver .= "?locale=en";
         }

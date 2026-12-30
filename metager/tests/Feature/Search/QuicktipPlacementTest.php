@@ -169,6 +169,20 @@ class QuicktipPlacementTest extends TestCase
         $this->assertSame(1, $page->query("//div[" . self::hasClass("quicktips-inline-extras") . "]")->length);
     }
 
+    /** dev.quicktips.metager.de is gone, and this suite is not production either. */
+    public function testEveryEnvironmentAsksTheSameServer(): void
+    {
+        $this->actingAsSearchUser();
+        $fetcher = $this->fakeEngineResponses($this->engines(null));
+        $this->get("/de-DE/meta/meta.ger3?eingabe=" . uniqid("kaffee") . "&focus=web")->assertOk();
+
+        $urls = array_column(array_filter($fetcher->missions(), fn(array $m) => $m["name"] === "Quicktips"), "url");
+
+        $this->assertCount(1, $urls);
+        $this->assertStringStartsWith("https://quicktips.metager.de/1.1/quicktips.xml?search=kaffee", $urls[0]);
+        $this->assertStringContainsString("&locale=de&", $urls[0]);
+    }
+
     public function testTurningQuicktipsOffRemovesBothCopies(): void
     {
         $page = $this->page(["wikipedia", "spruch"], "&quicktips=off");

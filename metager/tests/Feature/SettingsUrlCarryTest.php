@@ -76,7 +76,8 @@ class SettingsUrlCarryTest extends TestCase
 
         $reset = $this->post("/meta/settings/es?$name=$set", ["focus" => "web", $name => $unset]);
         $reset->assertRedirect();
-        $this->assertStringNotContainsString($name, $this->locationOf($reset));
+        // Only the query: a review app's host name can contain a setting's name.
+        $this->assertStringNotContainsString($name, parse_url($this->locationOf($reset), PHP_URL_QUERY));
     }
 
     public static function togglingGlobalSettings(): array

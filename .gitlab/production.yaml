@@ -158,3 +158,6 @@ backup:
   history:
     - public.logs
     - public.logs_partitioned_2024_*
+
+networkPolicy:
+  namespace: true

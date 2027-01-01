@@ -115,6 +115,13 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
+# Cilium rules for who may talk to whom (templates/networkpolicy.yaml)
+networkPolicy:
+  enabled: true
+  # Also the rules for what runs next to MetaGer in the namespace (GitLab agent, wsb,
+  # backup of the old logs). Production only.
+  namespace: false
+
 # Gateway API sibling of `ingress` above, rendered by templates/httproute.yaml
 # and templates/httproute-redirect.yaml — migrating off ingress-nginx (EOL
 # 2026-03-31), see the updates repo's gateway-api-migration memory. Off by

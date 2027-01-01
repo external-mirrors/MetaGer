@@ -566,6 +566,30 @@ else
         "Android would stop verifying the App Links of the app's debug builds"
 fi
 
+# ---------------------------------------------------------------------------
+# The namespace's own network rules belong to production alone.
+# ---------------------------------------------------------------------------
+#
+# They have fixed names. A review app that rendered them too would take them over
+# from production, and delete them with itself.
+
+echo
+echo "Network rules outside the release come from production only:"
+
+shared_rules() { capture grep -cE '^  name: (gitlab-agent|wsb|mglogs-backup)$' <<<"$1"; }
+
+if [[ "$(shared_rules "$(helm template review-x . -f ../.gitlab/review.yaml)")" == 0 ]]; then
+    pass "a review app leaves them alone"
+else
+    fail "a review app renders rules that belong to production"
+fi
+
+if [[ "$(shared_rules "$(helm template master . -f ../.gitlab/production.yaml)")" == 3 ]]; then
+    pass "production ships all three"
+else
+    fail "production does not ship all three"
+fi
+
 echo
 if [[ $failures -eq 0 ]]; then
     echo "All chart assertions passed."

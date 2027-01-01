@@ -2519,6 +2519,299 @@ spec:
                 port:
                   number: 80
 ---
+# Source: chart/templates/networkpolicy-namespace.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wsb
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: static files under /wsb, reached through the gateway only
+  endpointSelector:
+    matchLabels:
+      app: wsb
+  ingress:
+    - fromEntities: [ingress]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+  egress:
+    - {}
+---
+# Source: chart/templates/networkpolicy-namespace.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mglogs-backup
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: the borg jobs of the old logs, whose pods carry no labels
+  endpointSelector:
+    matchExpressions:
+      - {key: app.kubernetes.io/name, operator: DoesNotExist}
+      - {key: app, operator: DoesNotExist}
+  ingress:
+    - {}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+    - toEntities: [world]
+      toPorts:
+        - ports: [{port: "23", protocol: TCP}]
+---
+# Source: chart/templates/networkpolicy-namespace.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: gitlab-agent
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: connects to GitLab and the Kubernetes API, nobody connects to it
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: gitlab-agent
+  ingress:
+    - {}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+    - toEntities: [kube-apiserver]
+      toPorts:
+        - ports: [{port: "6443", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: gitlab-suma
+            app: kas
+      toPorts:
+        - ports: [{port: "8150", protocol: TCP}]
+    - toEntities: [world]
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]
+---
+# Source: chart/templates/networkpolicy.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: golden
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: everything that runs MetaGer's code; who gets in is in the -web and -reverb rules
+  endpointSelector:
+    matchLabels:
+      app: golden
+    matchExpressions:
+      - {key: app.kubernetes.io/component, operator: NotIn, values: [backup]}
+  ingress:
+    - {}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: postgresql
+            cnpg.io/cluster: database
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}]
+    # 6380 is the proxy that always leads to the master
+    - toEndpoints:
+        -
+          matchLabels:
+            app.kubernetes.io/name: valkey
+            app.kubernetes.io/instance: golden
+      toPorts:
+        - ports: [{port: "6379", protocol: TCP}, {port: "6380", protocol: TCP}, {port: "26379", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: keymanager
+            app.kubernetes.io/name: keymanager
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: safebrowse
+            app.kubernetes.io/name: safebrowse
+      toPorts:
+        - ports: [{port: "3000", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: blocklist
+            app.kubernetes.io/name: blocklist-app
+      toPorts:
+        - ports: [{port: "8080", protocol: TCP}]
+    # Search engines, result images (some still http), our public hosts, mail through mx.metager.de
+    - toEntities: [world]
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}, {port: "80", protocol: TCP}, {port: "465", protocol: TCP}]
+---
+# Source: chart/templates/networkpolicy.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: golden-web
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: the website, reached through the gateway and the onion address; Prometheus reads /metrics
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: golden-app
+      app.kubernetes.io/instance: golden
+  ingress:
+    - fromEntities: [ingress]
+      toPorts: &web
+        - ports: [{port: "8080", protocol: TCP}]
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: tor-72
+            app.kubernetes.io/name: tor-relay
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: prometheus-operator
+            app.kubernetes.io/name: prometheus
+      toPorts: *web
+---
+# Source: chart/templates/networkpolicy.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: golden-reverb
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: websockets, through the gateway only; the app publishes through the public address too
+  endpointSelector:
+    matchLabels:
+      app: golden
+      app.kubernetes.io/component: reverb
+  ingress:
+    - fromEntities: [ingress]
+      toPorts:
+        - ports: [{port: "8081", protocol: TCP}]
+---
+# Source: chart/templates/networkpolicy.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: golden-valkey
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: only MetaGer's own pods and the other Valkey pods get in, nothing leaves
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: valkey
+      app.kubernetes.io/instance: golden
+  ingress:
+    - fromEndpoints:
+        -
+          matchLabels:
+            app: golden
+          matchExpressions:
+            - {key: app.kubernetes.io/component, operator: NotIn, values: [backup]}
+        -
+          matchLabels:
+            app.kubernetes.io/name: valkey
+            app.kubernetes.io/instance: golden
+      toPorts:
+        - ports: [{port: "6379", protocol: TCP}, {port: "6380", protocol: TCP}, {port: "26379", protocol: TCP}]
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+    - toEndpoints:
+        -
+          matchLabels:
+            app.kubernetes.io/name: valkey
+            app.kubernetes.io/instance: golden
+      toPorts:
+        - ports: [{port: "6379", protocol: TCP}, {port: "6380", protocol: TCP}, {port: "26379", protocol: TCP}]
+---
+# Source: chart/templates/networkpolicy.yaml
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: golden-backup
+  labels:
+    helm.sh/chart: chart-<version>
+    app.kubernetes.io/name: golden-app
+    app.kubernetes.io/instance: golden
+    app.kubernetes.io/version: <version>
+    app.kubernetes.io/managed-by: Helm
+    app: golden
+spec:
+  description: reads the database and writes to the storage box
+  endpointSelector:
+    matchLabels:
+      app: golden
+      app.kubernetes.io/component: backup
+  ingress:
+    - {}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: postgresql
+            cnpg.io/cluster: database
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}]
+    - toEntities: [world]
+      toPorts:
+        - ports: [{port: "23", protocol: TCP}]
+---
 # Source: chart/templates/httproute-redirect.yaml
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute

@@ -1,0 +1,13 @@
+verify_network:
+  stage: integrationtest
+  image: $DEPLOY_KUBERNETES_IMAGE
+  tags:
+    - kubernetes
+  dependencies: [] # No Artifacts required
+  script:
+    - .gitlab/deployment_scripts/verify_network.sh
+  rules:
+    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "master"'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: '$CI_COMMIT_BRANCH == "master"'

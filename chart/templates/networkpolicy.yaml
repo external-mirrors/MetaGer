@@ -1,0 +1,136 @@
+{{- if .Values.networkPolicy.enabled }}
+{{/*
+Who may talk to whom. A pod named here can do only what is listed; kubelet probes
+always get through. "world" is everything outside the cluster, which includes our own
+public hosts, as those are reached through the load balancer.
+
+A new service inside the cluster, or a search engine on another port, needs a line here.
+Without it the connection is not refused, it hangs until its timeout.
+*/}}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "chart.fullname" . }}
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  description: everything that runs MetaGer's code; who gets in is in the -web and -reverb rules
+  endpointSelector:
+    {{- include "chart.network.metager" . | nindent 4 }}
+  ingress:
+    - {}
+  egress:
+    {{- include "chart.network.dns" . | nindent 4 }}
+    {{- include "chart.network.database" . | nindent 4 }}
+    # 6380 is the proxy that always leads to the master
+    - toEndpoints:
+        - {{- include "chart.network.valkey" . | nindent 10 }}
+      toPorts:
+        - ports: [{port: "6379", protocol: TCP}, {port: "6380", protocol: TCP}, {port: "26379", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: keymanager
+            app.kubernetes.io/name: keymanager
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: safebrowse
+            app.kubernetes.io/name: safebrowse
+      toPorts:
+        - ports: [{port: "3000", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: blocklist
+            app.kubernetes.io/name: blocklist-app
+      toPorts:
+        - ports: [{port: "8080", protocol: TCP}]
+    # Search engines, result images (some still http), our public hosts, mail through mx.metager.de
+    - toEntities: [world]
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}, {port: "80", protocol: TCP}, {port: "465", protocol: TCP}]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "chart.fullname" . }}-web
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  description: the website, reached through the gateway and the onion address; Prometheus reads /metrics
+  endpointSelector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+  ingress:
+    - fromEntities: [ingress]
+      toPorts: &web
+        - ports: [{port: "8080", protocol: TCP}]
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: tor-72
+            app.kubernetes.io/name: tor-relay
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: prometheus-operator
+            app.kubernetes.io/name: prometheus
+      toPorts: *web
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "chart.fullname" . }}-reverb
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  description: websockets, through the gateway only; the app publishes through the public address too
+  endpointSelector:
+    matchLabels:
+      app: {{ .Release.Name }}
+      app.kubernetes.io/component: reverb
+  ingress:
+    - fromEntities: [ingress]
+      toPorts:
+        - ports: [{port: "8081", protocol: TCP}]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "chart.fullname" . }}-valkey
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  description: only MetaGer's own pods and the other Valkey pods get in, nothing leaves
+  endpointSelector:
+    {{- include "chart.network.valkey" . | nindent 4 }}
+  ingress:
+    - fromEndpoints:
+        - {{- include "chart.network.metager" . | nindent 10 }}
+        - {{- include "chart.network.valkey" . | nindent 10 }}
+      toPorts:
+        - ports: [{port: "6379", protocol: TCP}, {port: "6380", protocol: TCP}, {port: "26379", protocol: TCP}]
+  egress:
+    {{- include "chart.network.dns" . | nindent 4 }}
+    - toEndpoints:
+        - {{- include "chart.network.valkey" . | nindent 10 }}
+      toPorts:
+        - ports: [{port: "6379", protocol: TCP}, {port: "6380", protocol: TCP}, {port: "26379", protocol: TCP}]
+{{- if .Values.backup.enabled }}
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "chart.fullname" . }}-backup
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  description: reads the database and writes to the storage box
+  endpointSelector:
+    matchLabels:
+      app: {{ .Release.Name }}
+      app.kubernetes.io/component: backup
+  ingress:
+    - {}
+  egress:
+    {{- include "chart.network.dns" . | nindent 4 }}
+    {{- include "chart.network.database" . | nindent 4 }}
+    - toEntities: [world]
+      toPorts:
+        - ports: [{port: "23", protocol: TCP}]
+{{- end }}
+{{- end }}

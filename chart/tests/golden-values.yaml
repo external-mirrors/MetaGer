@@ -130,3 +130,6 @@ valkey:
   metrics:
     image:
       tag: "golden"
+
+networkPolicy:
+  namespace: true

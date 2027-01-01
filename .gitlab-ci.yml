@@ -59,3 +59,4 @@ include:
   - local: /.gitlab/ci/build_docker_images.yml
   - local: /.gitlab/ci/deploy.yml
   - local: /.gitlab/ci/integrationtest.yml
+  - local: /.gitlab/ci/verify_network.yml

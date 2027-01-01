@@ -16,8 +16,7 @@ use Tests\TestCase;
  * list of decisions, and a diff whenever a copy drifts.
  *
  * This file therefore asserts nothing of its own. Everything it checks is in
- * the fixture, and `docs/locale-contract.md` is the prose form of the same
- * thing. A case that needs changing is changed there first.
+ * the fixture. A case that needs changing is changed there first.
  *
  * `LocaleResolutionTest` remains the place for rules only MetaGer has — legacy
  * two-letter segments, which paths skip locale work, what is left of the URL

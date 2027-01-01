@@ -194,13 +194,13 @@ affinity: {}
 # A map, not a list: the templates iterate it with `range $name, $value`.
 env: {}
 
-# Nightly off-site backup of the database (templates/backup.yaml, docs/backup.md).
+# Nightly off-site backup of the database (templates/backup.yaml).
 # Off by default and on in .gitlab/production.yaml only: review apps
 # must never write into production's repository.
 backup:
   enabled: false
   schedule: "20 2 * * *"
-  # borg over ssh. The repository and the Secret are made by hand, see docs/backup.md.
+  # borg over ssh. The repository and the Secret are made by hand.
   repository: ""
   existingSecret: metager-backup
   # The read-only service, so a dump does not load the primary.

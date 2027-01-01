@@ -83,7 +83,7 @@ final class LocaleContext
      * and the app's `HOME_MARKET` (`src/search/market.ts`) is checked against
      * it by the shared `tests/Fixtures/locale-cases.json`. Kept here rather
      * than in config because it is a property of the translations we ship,
-     * not something an operator sets. `docs/locale-contract.md` §4.
+     * not something an operator sets.
      */
     public const HOME_REGION = [
         "ca" => "ca-ES",

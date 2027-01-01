@@ -39,7 +39,7 @@ class MarketFilterTest extends TestCase
      * `regions` map, so `SearchengineConfiguration::applyLocale()` disables
      * every engine and the search redirects to the settings page. `en-MY` was
      * in that state until Brave and Serper were given `en_MY`. Clients read
-     * this list too (`docs/locale-contract.md` §5): a device region pinned here
+     * this list too: a device region pinned here
      * is not sent as a market.
      *
      * @var array<string, string> locale => why it cannot be searched

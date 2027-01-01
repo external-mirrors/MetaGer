@@ -2,7 +2,7 @@
 {{- $labels := include "chart.componentLabels" (dict "root" . "component" "backup") }}
 {{- /*
 Nightly borg backup of the database, which is almost only the search query log.
-Off everywhere but production (.gitlab/production.yaml). See docs/backup.md.
+Off everywhere but production (.gitlab/production.yaml).
 
 Two kinds of archive:
   history-*   the finished tables in backup.history, once. A run that finds no such

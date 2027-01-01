@@ -577,7 +577,6 @@ class SettingsController extends Controller
      * The same table `LocaleContext` resolves a bare `Accept-Language` with,
      * and referenced rather than repeated: two copies of "which region does
      * this language mean" is how they came to disagree about Catalan.
-     * `docs/locale-contract.md` §4 is the written form.
      */
     private const LANG_TO_LOCALE = LocaleContext::HOME_REGION;
 
